@@ -231,4 +231,50 @@ describe('useKeyPress', () => {
 
     expect(handler).not.toHaveBeenCalled();
   });
+
+  // macOS reports Option+K as `˚`, and most layouts report Shift+1 as `!`
+  // (#317).
+  it('matches the physical key when a modifier turns event.key into a symbol', () => {
+    const altK = vi.fn();
+    const shift1 = vi.fn();
+
+    renderHook(() => {
+      useKeyPress('alt+k', altK);
+      useKeyPress('shift+1', shift1);
+    });
+    press({ key: '˚', code: 'KeyK', altKey: true });
+    press({ key: '!', code: 'Digit1', shiftKey: true });
+
+    expect(altK).toHaveBeenCalledTimes(1);
+    expect(shift1).toHaveBeenCalledTimes(1);
+  });
+
+  it('follows the printed letter, not the position, when event.key is a letter', () => {
+    const z = vi.fn();
+    const w = vi.fn();
+
+    renderHook(() => {
+      useKeyPress('z', z);
+      useKeyPress('w', w);
+    });
+    // The key in the QWERTY `W` position reports `z` on AZERTY.
+    press({ key: 'z', code: 'KeyW' });
+
+    expect(z).toHaveBeenCalledTimes(1);
+    expect(w).not.toHaveBeenCalled();
+  });
+
+  it('ignores keys pressed while an IME composes text', () => {
+    const enter = vi.fn();
+
+    renderHook(() => useKeyPress('enter', enter));
+    press({ key: 'Enter', code: 'Enter', isComposing: true });
+    press({ key: 'Enter', code: 'Enter', keyCode: 229 });
+
+    expect(enter).not.toHaveBeenCalled();
+
+    press({ key: 'Enter', code: 'Enter' });
+
+    expect(enter).toHaveBeenCalledTimes(1);
+  });
 });
