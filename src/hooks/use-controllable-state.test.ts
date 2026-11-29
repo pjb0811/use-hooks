@@ -8,6 +8,36 @@ describe('useControllableState', () => {
     vi.restoreAllMocks();
   });
 
+  // Callers pass `onChange` inline, so a setter that follows its identity
+  // changes on every render (#321).
+  describe('setter identity', () => {
+    it('keeps the setter across renders with an inline onChange', () => {
+      const { result, rerender } = renderHook(() =>
+        useControllableState({ defaultValue: 0, onChange: () => {} }),
+      );
+      const setter = result.current[1];
+
+      rerender();
+
+      expect(result.current[1]).toBe(setter);
+    });
+
+    it('calls the onChange from the latest render', () => {
+      const first = vi.fn();
+      const second = vi.fn();
+      const { result, rerender } = renderHook(
+        ({ onChange }) => useControllableState({ defaultValue: 0, onChange }),
+        { initialProps: { onChange: first } },
+      );
+
+      rerender({ onChange: second });
+      act(() => result.current[1](1));
+
+      expect(first).not.toHaveBeenCalled();
+      expect(second).toHaveBeenCalledWith(1);
+    });
+  });
+
   describe('uncontrolled', () => {
     it('starts as the default value', () => {
       const { result } = renderHook(() =>
