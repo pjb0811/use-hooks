@@ -35,12 +35,35 @@ const createStorageHook = (getStorage: () => Storage, name: string) => {
     getListeners(key).forEach(callback => callback());
   }
 
+  // The storage area, or `null` on the server and where reading it throws
+  // (site data blocked, a sandboxed iframe without `allow-same-origin`).
+  function getStorageOrNull(): Storage | null {
+    if (typeof window === 'undefined') {
+      return null;
+    }
+
+    try {
+      return getStorage();
+    } catch {
+      return null;
+    }
+  }
+
+  // A key that can't be read counts as unset. The error itself is logged
+  // once by the seed effect, not on every render.
+  function readRaw(key: string): string | null {
+    try {
+      return getStorageOrNull()?.getItem(key) ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   // Returns the same cached value reference as long as the raw storage string
   // is unchanged, so `useSyncExternalStore` only re-renders when the value
   // actually changed.
   function getSnapshot<T>(key: string, initialValue: T): T {
-    const raw =
-      typeof window === 'undefined' ? null : getStorage().getItem(key);
+    const raw = readRaw(key);
     const cached = cache.get(key) as CacheEntry<T> | undefined;
 
     if (cached && cached.raw === raw) {
@@ -62,19 +85,22 @@ const createStorageHook = (getStorage: () => Storage, name: string) => {
     const set = getListeners(key);
     set.add(callback);
 
+    // Without a readable storage area there is no `storage` event to follow.
+    const storage = getStorageOrNull();
     const onStorage = (event: StorageEvent) => {
-      if (event.key === key && event.storageArea === getStorage()) {
+      if (event.key === key && event.storageArea === storage) {
         callback();
       }
     };
 
-    if (typeof window !== 'undefined') {
+    if (storage) {
       window.addEventListener('storage', onStorage);
     }
 
     return () => {
       set.delete(callback);
-      if (typeof window !== 'undefined') {
+
+      if (storage) {
         window.removeEventListener('storage', onStorage);
       }
     };

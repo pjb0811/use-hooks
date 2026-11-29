@@ -31,6 +31,10 @@ controlled/uncontrolled, or just a boolean.
 const [count, setCount] = useLocalStorage('demo-count', 0);
 ```
 
+Where the browser blocks storage (site data turned off, a sandboxed iframe),
+the hook returns the initial value and logs the error instead of throwing.
+`useSessionStorage` behaves the same way.
+
 ## useSessionStorage {/* #use-session-storage */}
 
 <SessionStorageDemo />
