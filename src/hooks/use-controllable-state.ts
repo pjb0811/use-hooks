@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import useLatest from './use-latest';
+
 interface UseControllableStateProps<T> {
   value?: T;
   defaultValue?: T;
@@ -60,14 +62,19 @@ function useControllableState<T>({
     wasControlledRef.current = isControlled;
   }, [isControlled]);
 
+  // Read through a ref, so an inline `onChange` doesn't give the setter a
+  // new identity on every render. The setter changes only with the mode.
+  const onChangeRef = useLatest(onChange);
+
   const setValue = useCallback(
     (next: T) => {
       if (!isControlled) {
         setUncontrolledValue(next);
       }
-      onChange?.(next);
+
+      onChangeRef.current?.(next);
     },
-    [isControlled, onChange],
+    [isControlled, onChangeRef],
   );
 
   return [currentValue, setValue];
