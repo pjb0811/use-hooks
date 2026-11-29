@@ -27,7 +27,22 @@ function useEventListener<
 >(
   type: K,
   handler: (event: HTMLElementEventMap[K]) => void,
-  options: Options & { target: RefObject<T | null> },
+  options: Options & { target: T | RefObject<T | null> | null },
+): void;
+function useEventListener<
+  T extends SVGElement,
+  K extends keyof SVGElementEventMap,
+>(
+  type: K,
+  handler: (event: SVGElementEventMap[K]) => void,
+  options: Options & { target: T | RefObject<T | null> | null },
+): void;
+// Any other target (`MediaQueryList`, `visualViewport`, a custom
+// `EventTarget`), whose events have no map to look the type up in.
+function useEventListener(
+  type: string,
+  handler: (event: Event) => void,
+  options: Options & { target: EventListenerTarget },
 ): void;
 
 // Resolves `target` (default `window`, or a raw EventTarget, or a

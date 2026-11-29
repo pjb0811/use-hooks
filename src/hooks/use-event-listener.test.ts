@@ -137,4 +137,55 @@ describe('useEventListener', () => {
       expect(vi.getTimerCount()).toBe(0);
     });
   });
+
+  // `tsc -b` checks the calls below: an element passed directly, an SVG ref
+  // and a target without an event map type-check, and a handler typed for
+  // the wrong event doesn't (#320).
+  describe('types', () => {
+    it('listens on an element passed directly', () => {
+      const element = document.createElement('button');
+      const handler = vi.fn((event: MouseEvent) => event.button);
+
+      renderHook(() => useEventListener('click', handler, { target: element }));
+      element.click();
+
+      expect(handler).toHaveBeenCalledTimes(1);
+    });
+
+    it('listens on the SVG element behind a ref', () => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const ref: { current: SVGSVGElement | null } = { current: svg };
+      const handler = vi.fn((event: MouseEvent) => event.button);
+
+      renderHook(() => useEventListener('click', handler, { target: ref }));
+      svg.dispatchEvent(new MouseEvent('click'));
+
+      expect(handler).toHaveBeenCalledTimes(1);
+    });
+
+    it('listens on a target without an event map', () => {
+      const target = new EventTarget();
+      const handler = vi.fn((event: Event) => event.type);
+
+      renderHook(() => useEventListener('change', handler, { target }));
+      target.dispatchEvent(new Event('change'));
+
+      expect(handler).toHaveBeenCalledTimes(1);
+    });
+
+    it('rejects a handler typed for another event', () => {
+      const element = document.createElement('button');
+
+      renderHook(() => {
+        // @ts-expect-error `keydown` passes a KeyboardEvent, not a MouseEvent.
+        useEventListener('keydown', (event: MouseEvent) => event.button, {
+          target: element,
+        });
+        // @ts-expect-error same on the default window target.
+        useEventListener('keydown', (event: MouseEvent) => event.button);
+      });
+
+      expect(true).toBe(true);
+    });
+  });
 });
