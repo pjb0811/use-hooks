@@ -81,6 +81,27 @@ describe('useWindowScroll', () => {
     expect(result.current.percent.y).toBe(100);
   });
 
+  it('does not re-render for a scroll event that changes nothing', () => {
+    let renders = 0;
+    const { result } = renderHook(() => {
+      renders += 1;
+
+      return useWindowScroll();
+    });
+    const before = renders;
+    const state = result.current;
+
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+    });
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+    });
+
+    expect(renders).toBe(before);
+    expect(result.current).toBe(state);
+  });
+
   it('measures again shortly after a resize', () => {
     const { result } = renderHook(() => useWindowScroll());
 

@@ -63,16 +63,27 @@ const useWindowScroll = (targetRef?: RefObject<Element | null>) => {
         const percentY =
           maxScrollY === 0 ? 0 : Math.min(100, (y / maxScrollY) * 100);
 
-        setState({
+        // Rounded (not floored) so reaching the true bottom/right edge reads
+        // as 100 instead of falling just short of it.
+        const next = {
           x,
           y,
           percent: {
-            // Rounded (not floored) so reaching the true bottom/right edge
-            // reads as 100 instead of falling just short of it.
             x: Math.round(Math.max(0, percentX)),
             y: Math.round(Math.max(0, percentY)),
           },
-        });
+        };
+
+        // Scroll, resize and observer callbacks often report the same
+        // position; keeping the previous object skips those re-renders.
+        setState(previous =>
+          previous.x === next.x &&
+          previous.y === next.y &&
+          previous.percent.x === next.percent.x &&
+          previous.percent.y === next.percent.y
+            ? previous
+            : next,
+        );
       };
 
       calculate();
