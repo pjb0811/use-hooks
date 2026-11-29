@@ -85,8 +85,41 @@ const parseCombo = (combo: string): ParsedCombo => {
 // ignored — otherwise 'mod+z' and 'mod+shift+z' registered as separate
 // bindings (the exact motivating case for this hook) would both fire on
 // the same Cmd+Shift+Z keypress instead of only the latter.
+const ALPHANUMERIC = /^[a-z0-9]$/;
+
+// The letter or digit printed on the physical key (`KeyK` → `k`,
+// `Digit1` → `1`), or `null` for any other key.
+const keyFromCode = (code: string) => {
+  const match = /^(?:Key([A-Z])|Digit([0-9]))$/.exec(code);
+
+  if (!match) {
+    return null;
+  }
+
+  return (match[1] ?? match[2]).toLowerCase();
+};
+
+// `event.key` follows the user's layout, so it is matched first. A modifier
+// can turn it into a symbol (Option+K is `˚` on macOS, Shift+1 is `!`); only
+// then is the physical key matched instead. A key that still reports a
+// letter or digit is never matched by position, so on another layout
+// (Dvorak, AZERTY) a letter shortcut keeps following the printed letter.
+const matchesKey = (event: KeyboardEvent, key: string) => {
+  const eventKey = event.key.toLowerCase();
+
+  if (eventKey === key) {
+    return true;
+  }
+
+  if (ALPHANUMERIC.test(eventKey) || !ALPHANUMERIC.test(key)) {
+    return false;
+  }
+
+  return keyFromCode(event.code) === key;
+};
+
 const matchesCombo = (event: KeyboardEvent, combo: ParsedCombo) =>
-  event.key.toLowerCase() === combo.key &&
+  matchesKey(event, combo.key) &&
   event.ctrlKey === combo.ctrl &&
   event.metaKey === combo.meta &&
   event.shiftKey === combo.shift &&
@@ -129,6 +162,13 @@ const useKeyPress = (
     const onKeyDown = (event: Event) => {
       const keyboardEvent = event as KeyboardEvent;
       const eventTarget = keyboardEvent.target as Partial<Element> | null;
+
+      // A key pressed while an IME composes text (the Enter that commits
+      // Korean, Japanese or Chinese input) belongs to the text, not to a
+      // shortcut. Safari reports that Enter with `keyCode` 229 instead.
+      if (keyboardEvent.isComposing || keyboardEvent.keyCode === 229) {
+        return;
+      }
 
       // `window` and `document` can be the target of a dispatched event and
       // have no `closest`; they are never inside an ignored element. The

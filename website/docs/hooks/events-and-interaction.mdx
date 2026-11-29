@@ -149,6 +149,12 @@ useKeyPress('mod+z', undo, { preventDefault: true });
 useKeyPress('mod+shift+z', redo, { preventDefault: true });
 ```
 
+A combo matches `event.key`, so letter shortcuts follow the user's keyboard
+layout. When a modifier turns the key into a symbol (Option+K is `˚` on macOS,
+Shift+1 is `!`), the letter or digit printed on the physical key is matched
+instead. Keys pressed while an input method composes text, such as the Enter
+that commits Korean or Japanese input, never match.
+
 ## useRovingFocus {/* #use-roving-focus */}
 
 <RovingFocusDemo />
