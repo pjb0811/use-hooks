@@ -144,4 +144,40 @@ describe('useClickOutside', () => {
 
     expect(handler).not.toHaveBeenCalled();
   });
+
+  // A menu item that unmounts itself on press is detached by the time the
+  // document listener runs (#318).
+  it('treats a press as inside when its target was removed during the event', () => {
+    const handler = vi.fn();
+    const item = inside.firstChild as HTMLElement;
+
+    item.addEventListener('pointerdown', () => item.remove());
+    renderHook(() => useClickOutside(insideRef, handler));
+    fire('pointerdown', item);
+
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('treats a press inside a shadow root as inside', () => {
+    const handler = vi.fn();
+    const host = document.createElement('div');
+    const panel = document.createElement('div');
+    const button = document.createElement('button');
+
+    panel.append(button);
+    host.attachShadow({ mode: 'open' }).append(panel);
+    document.body.append(host);
+
+    renderHook(() => useClickOutside({ current: panel }, handler));
+    button.dispatchEvent(
+      new MouseEvent('pointerdown', { bubbles: true, composed: true }),
+    );
+
+    expect(handler).not.toHaveBeenCalled();
+
+    fire('pointerdown', outside);
+
+    expect(handler).toHaveBeenCalledTimes(1);
+    host.remove();
+  });
 });
