@@ -42,13 +42,29 @@ const useClickOutside = (
       return;
     }
 
-    const isInside = (target: Node) =>
-      refListRef.current.some(ref => ref?.current?.contains(target));
+    // The event's path is fixed when it is dispatched, so it still lists a
+    // node that a handler removed before this listener ran, and it reaches
+    // into open shadow roots, where `event.target` is retargeted to the host.
+    // `contains` covers browsers that return no path.
+    const isInside = (event: Event) => {
+      const elements = refListRef.current
+        .map(ref => ref?.current)
+        .filter((element): element is HTMLElement => Boolean(element));
+      const path = event.composedPath?.() ?? [];
 
-    const onPointerEvent = (event: Event) => {
+      if (path.length > 0) {
+        return elements.some(element => path.includes(element));
+      }
+
       const target = event.target as Node | null;
 
-      if (!target || isInside(target)) {
+      return (
+        target !== null && elements.some(element => element.contains(target))
+      );
+    };
+
+    const onPointerEvent = (event: Event) => {
+      if (!event.target || isInside(event)) {
         return;
       }
 
