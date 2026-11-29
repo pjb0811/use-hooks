@@ -81,4 +81,39 @@ describe('useLocalStorage', () => {
     setItem.mockRestore();
     error.mockRestore();
   });
+
+  // Browsers throw a SecurityError from the `localStorage` getter itself when
+  // site data is blocked or in a sandboxed iframe (#316).
+  it('falls back to the initial value when the storage area cannot be read', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const getter = vi
+      .spyOn(window, 'localStorage', 'get')
+      .mockImplementation(() => {
+        throw new DOMException('denied', 'SecurityError');
+      });
+    const { result } = renderHook(() => useLocalStorage('blocked', 1));
+
+    expect(result.current[0]).toBe(1);
+    expect(() => act(() => result.current[1](2))).not.toThrow();
+    expect(result.current[0]).toBe(1);
+    expect(error).toHaveBeenCalled();
+
+    getter.mockRestore();
+    error.mockRestore();
+  });
+
+  it('falls back to the initial value when reading the key throws', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const getItem = vi
+      .spyOn(Storage.prototype, 'getItem')
+      .mockImplementation(() => {
+        throw new DOMException('denied', 'SecurityError');
+      });
+    const { result } = renderHook(() => useLocalStorage('unreadable', 'a'));
+
+    expect(result.current[0]).toBe('a');
+
+    getItem.mockRestore();
+    error.mockRestore();
+  });
 });
