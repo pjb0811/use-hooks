@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.8.1
+
+### Patch Changes
+
+- cd8815a: `useClickOutside` no longer treats a press inside the element as outside when the pressed node was removed during the event (a menu item that unmounts itself on press) or when the element is inside a shadow root. It now checks the event's path instead of `event.target`.
+- 754c3c0: The setter returned by `useControllableState` keeps its identity across renders when `onChange` is passed inline; it changes only when the hook switches between controlled and uncontrolled. It calls the `onChange` from the latest render. `useRovingFocus` and `useSplitResize`, which build on it, benefit too.
+- 3e1fe6d: `useEventListener`'s types accept an `HTMLElement` or `SVGElement` passed directly, a ref to an SVG element, and any other `EventTarget` (with `Event` as the handler's type). These targets already worked at runtime but were rejected by the type checker.
+- e8046c3: `useKeyPress` matches combos such as `alt+k` and `shift+1` when the modifier turns `event.key` into a symbol (Option+K is `˚` on macOS, Shift+1 is `!`), by falling back to the physical key. It also ignores keys pressed while an input method composes text, so the Enter that commits Korean or Japanese input no longer fires an `enter` shortcut.
+- 0d26ff0: `useLocalStorage` and `useSessionStorage` no longer throw during render when the browser blocks storage access (site data turned off, a sandboxed iframe). They return the initial value and log the error instead.
+- 2dbd5b7: `useWindowScroll` keeps its previous result when a scroll, resize or observer callback reports the same position, so it no longer re-renders the component on events that change nothing.
+
 ## 4.8.0
 
 ### Minor Changes
