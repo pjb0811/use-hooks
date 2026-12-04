@@ -79,6 +79,31 @@ describe('useIntersectionObserver', () => {
     expect(lastOf(Observer.instances).init).toEqual({ threshold: 1 });
   });
 
+  // An element serializes to `{}`, so a key built from JSON alone can't tell
+  // two roots apart (#322).
+  it('reconnects when root changes to another element', () => {
+    const first = document.createElement('div');
+    const second = document.createElement('section');
+    const { result, rerender } = renderHook(
+      ({ root }) => useIntersectionObserver({ root, threshold: 0.5 }),
+      { initialProps: { root: first as Element } },
+    );
+
+    act(() => result.current[0](node));
+    const observer = lastOf(Observer.instances);
+
+    rerender({ root: second });
+
+    expect(observer.disconnected).toBe(true);
+    expect(lastOf(Observer.instances).init?.root).toBe(second);
+
+    const count = Observer.instances.length;
+
+    rerender({ root: second });
+
+    expect(Observer.instances).toHaveLength(count);
+  });
+
   it('does not reconnect for a new options object with the same values', () => {
     const { result, rerender } = renderHook(() =>
       useIntersectionObserver({ threshold: 0.5 }),
