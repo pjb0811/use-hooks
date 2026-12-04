@@ -16,7 +16,7 @@
     "type": "git",
     "url": "https://github.com/pjb0811/use-hooks.git"
   },
-  "homepage": "https://github.com/pjb0811/use-hooks#readme",
+  "homepage": "https://use-hooks-lab.vercel.app",
   "bugs": {
     "url": "https://github.com/pjb0811/use-hooks/issues"
   },
@@ -46,8 +46,7 @@
     "prepare": "husky"
   },
   "peerDependencies": {
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react": "^19.1.1"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.0",
