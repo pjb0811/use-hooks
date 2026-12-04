@@ -117,6 +117,29 @@ describe('useMultiSelect', () => {
     expect(sorted(result.current.selected)).toEqual([1, 2]);
   });
 
+  // The second call used to read the anchor from the render before the first
+  // one (#323).
+  it('extends a range from an anchor set earlier in the same event', () => {
+    const { result } = renderHook(() => useMultiSelect(10));
+
+    act(() => {
+      result.current.toggle(2);
+      result.current.toggle(5, true);
+    });
+
+    expect(sorted(result.current.selected)).toEqual([2, 3, 4, 5]);
+  });
+
+  it('keeps toggle stable while the anchor moves', () => {
+    const { result } = renderHook(() => useMultiSelect(10));
+    const { toggle } = result.current;
+
+    act(() => result.current.toggle(1));
+    act(() => result.current.toggle(4));
+
+    expect(result.current.toggle).toBe(toggle);
+  });
+
   it('does not bring back dropped indices when the list grows again', () => {
     const { result, rerender } = renderHook(
       ({ count }) => useMultiSelect(count),
