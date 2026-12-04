@@ -30,7 +30,11 @@ const useIntersectionObserver = <T extends Element = Element>(
   // reconnecting only happens when it actually changes, not on every
   // render (the previous version didn't reconnect on options changes at
   // all, so threshold/rootMargin could never be updated at runtime).
-  const observerInitKey = JSON.stringify(observerInit);
+  //
+  // `root` is compared by identity instead: an element serializes to `{}`,
+  // so one root element would give the same key as another (#322).
+  const { root, ...serializableInit } = observerInit;
+  const observerInitKey = JSON.stringify(serializableInit);
   const observerInitRef = useLatest(observerInit);
   const freezeRef = useLatest(freezeOnceVisible);
 
@@ -76,7 +80,7 @@ const useIntersectionObserver = <T extends Element = Element>(
   useEffect(() => {
     connect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [observerInitKey]);
+  }, [observerInitKey, root]);
 
   useEffect(() => {
     return () => {
