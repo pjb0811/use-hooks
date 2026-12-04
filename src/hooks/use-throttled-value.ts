@@ -37,3 +37,6 @@ const useThrottledValue = <T>(
 };
 
 export default useThrottledValue;
+
+/** @deprecated Use `useThrottledValue`, the same hook under its current name. */
+export const useThrottle = useThrottledValue;

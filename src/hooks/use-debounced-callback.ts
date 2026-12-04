@@ -142,3 +142,6 @@ const useDebouncedCallback = (
 };
 
 export default useDebouncedCallback;
+
+/** @deprecated Use `useDebouncedCallback`, the same hook under its current name. */
+export const useDebounce = useDebouncedCallback;

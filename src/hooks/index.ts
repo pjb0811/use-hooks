@@ -1,8 +1,8 @@
 export { default as useDebouncedCallback } from './use-debounced-callback';
 export type { DebouncedCallback } from './use-debounced-callback';
-// Deprecated alias — prefer `useDebouncedCallback` for a symmetric
-// `{action}{Value|Callback}` naming across the debounce/throttle family.
-export { default as useDebounce } from './use-debounced-callback';
+// Deprecated alias, declared in its hook file so the published types carry
+// its `@deprecated` tag.
+export { useDebounce } from './use-debounced-callback';
 export { default as useDebouncedValue } from './use-debounced-value';
 export { default as useAnimationFrameCallback } from './use-animation-frame-callback';
 export { default as useAsync } from './use-async';
@@ -47,9 +47,9 @@ export { default as useRovingFocus } from './use-roving-focus';
 export { default as useScrollToElements } from './use-scroll-to-elements';
 export { default as useSessionStorage } from './use-session-storage';
 export { default as useThrottledValue } from './use-throttled-value';
-// Deprecated alias — prefer `useThrottledValue` for a symmetric
-// `{action}{Value|Callback}` naming across the debounce/throttle family.
-export { default as useThrottle } from './use-throttled-value';
+// Deprecated alias, declared in its hook file so the published types carry
+// its `@deprecated` tag.
+export { useThrottle } from './use-throttled-value';
 export { default as useThrottledCallback } from './use-throttled-callback';
 export { default as useTimeout } from './use-timeout';
 export { default as useSplitResize } from './use-split-resize';
