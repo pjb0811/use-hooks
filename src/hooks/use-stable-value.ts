@@ -49,13 +49,13 @@ const shallowEqual = (a: unknown, b: unknown) => {
   );
 };
 
-// Returns the previous reference while `isEqual(previous, value)` holds, and
-// `value` otherwise, so an object or array prop passed inline keeps one
-// identity until its contents change. `isEqual` defaults to a shallow
-// comparison and is read from the current render.
-//
-// The kept value is adjusted during render, so a changed `value` is returned
-// in the same render rather than one render late.
+/**
+ * Returns the previous reference while `isEqual(previous, value)` holds, and
+ * `value` otherwise, so an object or array prop passed inline keeps one
+ * identity until its contents change. `isEqual` defaults to a shallow
+ * comparison and is read from the current render. A changed `value` is
+ * returned in the same render it changes in.
+ */
 const useStableValue = <T>(
   value: T,
   isEqual: (previous: T, next: T) => boolean = shallowEqual,

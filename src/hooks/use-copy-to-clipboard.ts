@@ -1,16 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
 
 interface Options {
-  // How long `copied` stays `true` after a successful copy, in ms. `null`
-  // keeps it `true` until the next copy.
+  /**
+   * How long `copied` stays `true` after a successful copy, in ms. `null`
+   * keeps it `true` until the next copy.
+   */
   resetDelay?: number | null;
 }
 
-// Copies text with `navigator.clipboard.writeText`. `copy` resolves to
-// whether it worked, so a caller needs no `try`/`catch`. `copied` is `true`
-// for `resetDelay` ms after a successful copy, and each copy restarts that
-// time. `error` is the last failure (no Clipboard API, permission denied, an
-// insecure context) until the next successful copy.
+/**
+ * Copies text with `navigator.clipboard.writeText`. `copy` resolves to
+ * whether it worked, so a caller needs no `try`/`catch`. `copied` is `true`
+ * for `resetDelay` ms after a successful copy, and each copy restarts that
+ * time. `error` is the last failure (no Clipboard API, permission denied, an
+ * insecure context) until the next successful copy.
+ */
 const useCopyToClipboard = ({ resetDelay = 1500 }: Options = {}) => {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<Error | null>(null);

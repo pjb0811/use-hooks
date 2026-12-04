@@ -6,10 +6,13 @@ type MergeableRef<T> =
   | null
   | undefined;
 
-// Merges any number of refs (forwarded function refs, RefObjects, or
-// either left null/undefined) into one callback ref that updates all of
-// them. Collects React 19's optional per-ref cleanup return values and
-// runs them together when the node detaches.
+/**
+ * Merges any number of refs (function refs, ref objects, `null` or
+ * `undefined`) into one callback ref that sets all of them. Cleanup
+ * functions returned by function refs (React 19) run together when the node
+ * detaches, and the other refs are reset to `null` at the same time. Pass the
+ * same number of refs on every render.
+ */
 const useMergedRef = <T>(...refs: MergeableRef<T>[]) => {
   return useCallback((node: T | null) => {
     // Per-ref cleanups, aligned to `refs` by index: a function ref that

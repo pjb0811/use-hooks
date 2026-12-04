@@ -10,6 +10,13 @@ interface NaturalSize {
   height: number;
 }
 
+/**
+ * Preloads the image at `src` and reports `loading`, `loaded`, `error` (an
+ * `Error` whose `cause` is the failed load's event) and `naturalSize` once it
+ * loads. A failed load is retried `retryCount` times, `retryDelay` ms apart
+ * (0 times and 1000 ms by default), and `attemptCount` counts those retries.
+ * `retry()` starts over from the first attempt. An empty `src` loads nothing.
+ */
 const useImage = (src: string, options: Options = {}) => {
   const { retryCount = 0, retryDelay = 1000 } = options;
 
