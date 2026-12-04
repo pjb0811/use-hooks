@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 interface SetHashOptions {
-  // Replace the current history entry instead of adding one.
+  /** Replace the current history entry instead of adding one. */
   replace?: boolean;
 }
 
@@ -58,12 +58,14 @@ const setHash = (next: string, { replace = false }: SetHashOptions = {}) => {
   historyListeners.forEach(listener => listener());
 };
 
-// Returns the URL hash without the `#` and a setter for it, for state that a
-// reload, a shared link or back/forward should restore. Every component
-// using it reads the same value. `setHash` adds a history entry unless
-// `replace` is set, and keeps one identity. A hash changed elsewhere through
-// `history.pushState` or `replaceState` fires no `hashchange`, so the hook
-// doesn't see it until the next `hashchange`.
+/**
+ * Returns the URL hash without the `#` and a setter for it, for state that a
+ * reload, a shared link or back/forward should restore. Every component
+ * using it reads the same value. `setHash` adds a history entry unless
+ * `replace` is set, and keeps one identity. A hash changed elsewhere through
+ * `history.pushState` or `replaceState` fires no `hashchange`, so the hook
+ * doesn't see it until the next `hashchange`.
+ */
 const useHash = () => {
   const hash = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
