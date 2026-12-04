@@ -11,10 +11,13 @@ interface Options {
   box?: ResizeObserverBoxOptions;
 }
 
-// The unprocessed version of useResponsiveSize/useElementScroll/
-// useElementPosition — those each return values shaped for their own
-// purpose (breakpoints, scroll position, a viewport-relative DOMRect).
-// This one just reports an element's own width/height.
+/**
+ * Reports the size of the element attached to `ref` as `{ width, height }`,
+ * or `null` before the first measurement. `box` picks the content box (the
+ * default) or the border box, and changing it reconnects the observer. For
+ * breakpoints, scroll state or a viewport-relative rect, see
+ * `useResponsiveSize`, `useElementScroll` and `useElementPosition`.
+ */
 const useResizeObserver = <T extends Element = Element>(
   options?: Options,
 ): [(node: T | null) => void, Size | null] => {

@@ -23,10 +23,12 @@ interface BreakpointInfo {
 interface Options {
   delay?: number;
   container?: HTMLElement | null;
-  // Measure the viewport (window.innerWidth/innerHeight) instead of an
-  // element/document.body. Useful when no `container`/ref is attached and
-  // the breakpoint should reflect the viewport rather than document.body's
-  // box, which can diverge from it if body has margin/transform.
+  /**
+   * Measure the viewport (window.innerWidth/innerHeight) instead of an
+   * element/document.body. Useful when no `container`/ref is attached and
+   * the breakpoint should reflect the viewport rather than document.body's
+   * box, which can diverge from it if body has margin/transform.
+   */
   viewport?: boolean;
 }
 
@@ -86,6 +88,17 @@ const measureViewport = () => ({
   height: window.innerHeight,
 });
 
+/**
+ * Tracks an element's size and the breakpoint for its width.
+ * `breakpoint.current` is `'xs'` below 640 px, then `'sm'` (640), `'md'`
+ * (768), `'lg'` (1024), `'xl'` (1280) or `'2xl'` (1536), and there is one
+ * boolean per breakpoint, true only for the current one.
+ *
+ * Attach `ref` to the element, or pass `container`; with neither,
+ * `document.body` is measured. `viewport: true` measures the window instead.
+ * The first size is measured before paint; later changes are debounced by
+ * `delay` ms (100 by default).
+ */
 const useResponsiveSize = <T extends HTMLElement>(options?: Options) => {
   const { delay = 100, container, viewport = false } = options || {};
 

@@ -125,6 +125,14 @@ const unlockScroll = (token: symbol) => {
   originalStyles = null;
 };
 
+/**
+ * Locks the page's scroll while `enabled` is true (the default), for modals
+ * and drawers, and restores the scroll position and the original styles when
+ * the last lock is released. Several components can hold a lock at once. The
+ * scrollbar's width is added as padding, so the content doesn't shift. On
+ * iOS, a touch move that starts on the page background is also blocked;
+ * scrollable elements inside the locked content keep scrolling.
+ */
 const useBodyScrollLock = (enabled: boolean = true) => {
   useEffect(() => {
     if (typeof window === 'undefined' || !enabled) {
