@@ -24,6 +24,18 @@ interface Options {
   debounce?: number;
 }
 
+/**
+ * Tracks the visual viewport: `width`, `height`, `offsetLeft`, `offsetTop`,
+ * `scale`, and the page's scroll offsets `pageLeft` and `pageTop`. It updates
+ * at once when the visual viewport resizes or scrolls, and `debounce` ms (100
+ * by default) after a window resize or orientation change. It returns zeros
+ * and a scale of 1 until the first measurement after mount.
+ *
+ * `isInApp` is for in-app browsers whose toolbars change the visible height:
+ * the hook also listens to focus, blur and touch events, checks the height
+ * every 500 ms, and takes the height from whichever measurement matches the
+ * visible area.
+ */
 const useViewport = (options: Options = {}) => {
   const { isInApp = false, debounce = 100 } = options;
 

@@ -1,9 +1,15 @@
 import { type RefObject, useEffect, useState } from 'react';
 
-// Pass a ref to an element rendered inside the window you actually want to
-// track (e.g. a node portaled into an iframe). Without one, this defaults
-// to the host `window`, which is wrong whenever the caller doesn't live in
-// the top-level document.
+/**
+ * Tracks the window's scroll position: `x` and `y` in px, and `percent.x` and
+ * `percent.y` from 0 to 100 (rounded). It updates on scroll, shortly after a
+ * resize or orientation change, and when the document's size changes. On iOS
+ * the visual viewport's size is used.
+ *
+ * Pass `targetRef`, a ref to an element rendered inside another window (such
+ * as a node portaled into an iframe), to track that window instead of the
+ * host one. The hook waits for the ref to be filled.
+ */
 const useWindowScroll = (targetRef?: RefObject<Element | null>) => {
   const [state, setState] = useState({
     x: 0,

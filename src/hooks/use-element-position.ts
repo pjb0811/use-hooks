@@ -6,22 +6,28 @@ import useLatest from './use-latest';
 type ElementReference<T> = string | RefObject<T> | (() => T | null);
 
 interface Options<T> {
-  // Returns the rect to track for the element. Defaults to the element's
-  // `getBoundingClientRect()`.
+  /**
+   * Returns the rect to track for the element. Defaults to the element's
+   * `getBoundingClientRect()`.
+   */
   measure?: (element: T) => DOMRect | null;
-  // Return `{ rect, element }` instead of the rect alone.
+  /** Return `{ rect, element }` instead of the rect alone. */
   withElement?: boolean;
-  // Extra `MutationObserver` options for the DOM watch a selector or getter
-  // target gets, such as `{ attributes: true, attributeFilter: ['hidden'] }`
-  // for a target revealed by an attribute. `childList` and `subtree` stay on.
+  /**
+   * Extra `MutationObserver` options for the DOM watch a selector or getter
+   * target gets, such as `{ attributes: true, attributeFilter: ['hidden'] }`
+   * for a target revealed by an attribute. `childList` and `subtree` stay on.
+   */
   mutation?: Pick<
     MutationObserverInit,
     'attributes' | 'attributeFilter' | 'characterData'
   >;
 }
 
-// The rect and, with `withElement`, the element it was measured from. The
-// element is `null` whenever the rect is.
+/**
+ * The rect and, with `withElement`, the element it was measured from. The
+ * element is `null` whenever the rect is.
+ */
 export interface ElementPosition<T> {
   rect: DOMRect | null;
   element: T | null;
@@ -46,26 +52,36 @@ const rectsEqual = (a: DOMRect | null, b: DOMRect | null) => {
   );
 };
 
+/**
+ * With `withElement: true`, returns `{ rect, element }`, one object per
+ * change, for callers that also need the resolved target. `element` is
+ * `null` whenever `rect` is. See the next overload for how the element is
+ * found and when the rect updates.
+ */
 function useElementPosition<T>(
   elementRef: ElementReference<T>,
   options: Options<T> & { withElement: true },
 ): ElementPosition<T>;
+/**
+ * Tracks the rect of an element given as a ref, a CSS selector, or a getter,
+ * and returns it, or `null` while there is no element. A selector or getter
+ * is evaluated on every measurement, so the target can change, and the DOM is
+ * watched so a target that mounts later is found. A getter is also measured
+ * on the frame after every render, so changes to its inputs are picked up
+ * without a scroll or resize.
+ *
+ * The rect is measured again on scroll (scrollable ancestors included),
+ * resize and size changes, at most once per frame, and keeps its identity
+ * while its values are equal. `measure` replaces `getBoundingClientRect()`,
+ * for rects in another coordinate space. The latest getter and `measure` are
+ * read on each measurement, so inline functions don't re-attach the
+ * listeners. `mutation` adds options to the DOM watch, for a target revealed
+ * by an attribute.
+ */
 function useElementPosition<T>(
   elementRef: ElementReference<T>,
   options?: Options<T> & { withElement?: false },
 ): DOMRect | null;
-
-// Tracks the rect of an element given as a ref, a CSS selector, or a getter.
-// A selector or getter is evaluated on every measurement, so the target can
-// change. A getter is also measured on the frame after every render, so
-// changes to its inputs are picked up without a scroll or resize. `measure` replaces
-// `getBoundingClientRect()`, for rects in another coordinate space. The latest
-// getter and `measure` are read through refs, so inline functions don't
-// re-attach the listeners.
-//
-// With `withElement: true` it returns `{ rect, element }`, one object per
-// change, for callers that also need the resolved target. `element` is
-// `null` when `measure` returns `null`.
 function useElementPosition<T>(
   elementRef: ElementReference<T>,
   options: Options<T> = {},
