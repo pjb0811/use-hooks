@@ -9,16 +9,18 @@ const DEFAULT_EVENTS = [
 ] as const;
 
 interface Options {
-  // Window events that count as activity.
+  /** Window events that count as activity. */
   events?: readonly (keyof WindowEventMap)[];
-  // Whether to start as idle.
+  /** Whether to start as idle. */
   initialState?: boolean;
 }
 
-// Returns whether the user has done nothing for `timeout` ms. Activity is any
-// of `events` on `window`, or the page becoming visible again. It only
-// restarts the timer while the user is active, so moving the mouse doesn't
-// render the component again. A new `timeout` restarts the timer.
+/**
+ * Returns whether the user has done nothing for `timeout` ms. Activity is any
+ * of `events` on `window`, or the page becoming visible again. It only
+ * restarts the timer while the user is active, so moving the mouse doesn't
+ * render the component again. A new `timeout` restarts the timer.
+ */
 const useIdle = (
   timeout: number,
   { events = DEFAULT_EVENTS, initialState = false }: Options = {},

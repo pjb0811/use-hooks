@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 
 import useLatest from './use-latest';
 
-// Dan Abramov's useInterval pattern: the callback lives in a ref so a
-// fresh function every render doesn't reset the interval — only `delay`
-// actually changing does that. `delay === null` pauses it (same rule as
-// useTimeout/useRecursiveTimeout); toggling back to a number resumes on
-// a fresh interval rather than trying to pick up mid-tick.
+/**
+ * Calls `callback` every `delay` ms. `null` pauses it, and a new `delay`
+ * starts a new interval. `callback` is read from the latest render, so a new
+ * inline function doesn't reset the interval.
+ */
 const useInterval = (callback: () => void, delay: number | null) => {
   const callbackRef = useLatest(callback);
 
