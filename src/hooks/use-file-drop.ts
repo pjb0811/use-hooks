@@ -4,9 +4,11 @@ import useLatest from './use-latest';
 
 interface Options {
   onDrop?: (files: File[]) => void;
-  // Comma-separated list, same format as the native <input accept>
-  // attribute: extensions ('.png'), MIME types ('image/png'), or
-  // wildcard subtypes ('image/*'). Unset accepts everything.
+  /**
+   * Comma-separated list, same format as the native <input accept>
+   * attribute: extensions ('.png'), MIME types ('image/png'), or
+   * wildcard subtypes ('image/*'). Unset accepts everything.
+   */
   accept?: string;
   multiple?: boolean;
   disabled?: boolean;
@@ -39,9 +41,15 @@ const matchesAccept = (file: File, accept?: string): boolean => {
   });
 };
 
-// Pairs with useFileToDataUrl to cover a drag-and-drop upload area
-// end to end: this gets from "user dropped something" to a filtered
-// File[], useFileToDataUrl takes it from there to a data URL.
+/**
+ * Turns the element attached to `dropRef` into a drop zone for files.
+ * `onDrop` receives the dropped files that match `accept` (the `<input
+ * accept>` format: `.png`, `image/png`, `image/*`), only the first one unless
+ * `multiple` is true (the default), and isn't called when none match.
+ * `isDragging` is true while files are dragged over the element, its
+ * children included. `disabled` ignores drags and drops. Pair it with
+ * `useFileToDataUrl` to read a dropped file.
+ */
 const useFileDrop = <T extends HTMLElement = HTMLElement>(
   options: Options = {},
 ) => {

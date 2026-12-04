@@ -11,10 +11,12 @@ import {
 import useLatest from './use-latest';
 
 interface Options {
-  // With `false` the hook returns no handlers and every flag stays `false`.
+  /** With `false` the hook returns no handlers and every flag stays `false`. */
   enabled?: boolean;
-  // Called when `active` changes, for callers that drive a timer instead of
-  // rendering from state.
+  /**
+   * Called when `active` changes, for callers that drive a timer instead of
+   * rendering from state.
+   */
   onActiveChange?: (active: boolean) => void;
 }
 
@@ -27,10 +29,12 @@ interface Handlers {
 
 const NO_HANDLERS: Partial<Handlers> = {};
 
-// Tracks whether the pointer is over a container and whether focus is inside
-// it, as two separate flags. `active` is true while either one is. Spread
-// `handlers` onto the container. Leaving with the pointer does not end the
-// state while focus is still inside, and the reverse.
+/**
+ * Tracks whether the pointer is over a container and whether focus is inside
+ * it, as two separate flags. `active` is true while either one is. Spread
+ * `handlers` onto the container. Leaving with the pointer does not end the
+ * state while focus is still inside, and the reverse.
+ */
 const useHoverOrFocusWithin = ({
   enabled = true,
   onActiveChange,

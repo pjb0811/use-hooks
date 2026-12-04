@@ -1,5 +1,10 @@
 import { useCallback } from 'react';
 
+/**
+ * Returns a function that reads a `File` as a data URL. Its promise rejects
+ * with the reader's error when reading fails. The function keeps its
+ * identity across renders.
+ */
 const useFileToDataUrl = () => {
   const readAsDataUrl = useCallback((file: File): Promise<string> => {
     return new Promise((resolve, reject) => {

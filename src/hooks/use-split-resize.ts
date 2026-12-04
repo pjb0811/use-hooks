@@ -11,23 +11,31 @@ import useControllableState from './use-controllable-state';
 import useLatest from './use-latest';
 
 interface Options {
-  // Initial size of the first pane, in percent of the container. Ignored
-  // while `size` is passed.
+  /**
+   * Initial size of the first pane, in percent of the container. Ignored
+   * while `size` is passed.
+   */
   defaultSize?: number;
   minSize?: number;
   maxSize?: number;
-  // `'horizontal'` lays the panes side by side and measures the container's
-  // width; `'vertical'` stacks them and measures its height.
+  /**
+   * `'horizontal'` lays the panes side by side and measures the container's
+   * width; `'vertical'` stacks them and measures its height.
+   */
   orientation?: 'horizontal' | 'vertical';
-  // Percent moved per arrow key press.
+  /** Percent moved per arrow key press. */
   keyboardStep?: number;
-  // Controlled size. With it, the hook only reports changes through
-  // `onSizeChange` and never changes the size on its own.
+  /**
+   * Controlled size. With it, the hook only reports changes through
+   * `onSizeChange` and never changes the size on its own.
+   */
   size?: number;
-  // Called on every change, including each pointer move during a drag.
+  /** Called on every change, including each pointer move during a drag. */
   onSizeChange?: (size: number) => void;
-  // Called once when a drag or key press that changed the size ends, e.g. to
-  // persist it.
+  /**
+   * Called once when a drag or key press that changed the size ends, e.g. to
+   * persist it.
+   */
   onResizeEnd?: (size: number) => void;
 }
 
@@ -52,17 +60,19 @@ const round = (value: number) => Math.round(value * 10) / 10;
 const isRtl = (element: HTMLElement | null) =>
   element !== null && getComputedStyle(element).direction === 'rtl';
 
-// Resizes the first of two panes with a separator between them, by pointer
-// (mouse, touch or pen) or keyboard. Attach `containerRef` to the element the
-// percentages refer to, and spread `separatorProps` onto the separator; add
-// its `aria-label`, `aria-controls` and `touch-action: none` yourself.
-//
-// Sizes are percentages of the container, clamped to `[minSize, maxSize]` and
-// rounded to 0.1. Arrow keys step by `keyboardStep` (Left/Right side by side,
-// Up/Down stacked), and Home and End jump to the limits. Side by side in a
-// right-to-left container, the first pane starts at the right edge, so the
-// size is measured from there and Left and Right swap. The handlers keep
-// their identity across renders.
+/**
+ * Resizes the first of two panes with a separator between them, by pointer
+ * (mouse, touch or pen) or keyboard. Attach `containerRef` to the element the
+ * percentages refer to, and spread `separatorProps` onto the separator; add
+ * its `aria-label`, `aria-controls` and `touch-action: none` yourself.
+ *
+ * Sizes are percentages of the container, clamped to `[minSize, maxSize]` and
+ * rounded to 0.1. Arrow keys step by `keyboardStep` (Left/Right side by side,
+ * Up/Down stacked), and Home and End jump to the limits. Side by side in a
+ * right-to-left container, the first pane starts at the right edge, so the
+ * size is measured from there and Left and Right swap. The handlers keep
+ * their identity across renders.
+ */
 const useSplitResize = ({
   defaultSize = 50,
   minSize = 0,

@@ -7,12 +7,14 @@ interface Options {
   trailing?: boolean;
 }
 
-// Invokes `callback` at most once per `delay`ms, regardless of how often
-// the returned function is called — the callback-shaped counterpart to
-// useThrottle (which throttles a value). `leading` fires on the first call
-// of a burst immediately; `trailing` schedules one more call (with
-// whatever args arrived last) at the end of the window if calls kept
-// coming. Both default to true, matching useThrottle's fixed behavior.
+/**
+ * Returns a throttled version of `callback` that runs it at most once per
+ * `delay` ms (100 by default), however often it is called. With `leading`
+ * (the default), the first call of a burst runs at once; with `trailing` (the
+ * default), one more call runs at the end of the window with the last
+ * arguments. The function keeps its identity, `callback` and the options are
+ * read from the latest render, and a waiting call is dropped on unmount.
+ */
 const useThrottledCallback = <Args extends unknown[]>(
   callback: (...args: Args) => void,
   delay = 100,

@@ -14,9 +14,11 @@ interface Options {
   target?: KeyPressTarget;
   enabled?: boolean;
   preventDefault?: boolean;
-  // CSS selector — a keydown whose target is inside a matching element is
-  // ignored (e.g. don't hijack Cmd+Z while the user is typing in a code
-  // editor that has its own undo).
+  /**
+   * CSS selector — a keydown whose target is inside a matching element is
+   * ignored (e.g. don't hijack Cmd+Z while the user is typing in a code
+   * editor that has its own undo).
+   */
   ignore?: string;
 }
 
@@ -132,6 +134,23 @@ const resolveTarget = (target: KeyPressTarget): EventTarget | null => {
   return 'current' in target ? target.current : target;
 };
 
+/**
+ * Calls `handler` on `keydown` when the key matches `combo`, a string such as
+ * `'mod+z'` or `'esc'`, or a list of them. Modifiers are `ctrl`, `meta`
+ * (`cmd`), `shift`, `alt` (`option`) and `mod` (Cmd on macOS, Ctrl
+ * elsewhere); modifiers a combo doesn't name must not be pressed. `space` and
+ * `esc` are aliases.
+ *
+ * A combo matches `event.key`, so letter shortcuts follow the user's layout.
+ * When a modifier turns the key into a symbol (Option+K, Shift+1), the letter
+ * or digit on the physical key is matched instead. Keys pressed while an
+ * input method composes text never match.
+ *
+ * `target` is `window` by default, or a document, an element or a ref to one.
+ * Keys pressed inside an element matching the `ignore` selector are skipped,
+ * and `preventDefault` calls it on a match. `handler` is read from the latest
+ * render.
+ */
 const useKeyPress = (
   combo: string | string[],
   handler: (event: KeyboardEvent) => void,
