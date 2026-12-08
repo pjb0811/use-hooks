@@ -15,11 +15,14 @@ const resolveTarget = <T extends Node>(target: Target<T>): T | null => {
   return 'current' in target ? target.current : target;
 };
 
-// Takes the target directly (a RefObject, or a plain Node like
-// document.head that isn't behind any React ref at all) rather than
-// producing its own — this and useResizeObserver together replace the
-// ResizeObserver+MutationObserver pair live-editor's iframe hand-rolls
-// for auto-sizing its preview content.
+/**
+ * Calls `callback` with the DOM changes of `target`: a ref, or a node that
+ * isn't behind a ref, such as `document.head`. The other options are
+ * `MutationObserverInit` (`childList`, `attributes`, `subtree` and so on); an
+ * inline object with the same values doesn't reconnect the observer. An empty
+ * ref is retried every frame until it is filled. `enabled: false` disconnects
+ * the observer. `callback` is read from the latest render.
+ */
 const useMutationObserver = <T extends Node>(
   target: Target<T>,
   callback: MutationCallback,

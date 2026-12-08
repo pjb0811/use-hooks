@@ -8,11 +8,13 @@ type ScrollContainer = HTMLElement | RefObject<HTMLElement | null> | null;
 
 interface Options extends ScrollIntoViewOptions {
   offset?: number;
-  // Explicit scroll container for the `offset` path, for the cases where the
-  // automatic lookup below can't pick the right one — e.g. a container that
-  // isn't an ancestor of the target, or one that only becomes scrollable
-  // later. Leave it unset and the nearest scrollable ancestor is used, with
-  // `window` as the final fallback.
+  /**
+   * Explicit scroll container for the `offset` path, for the cases where the
+   * automatic lookup below can't pick the right one — e.g. a container that
+   * isn't an ancestor of the target, or one that only becomes scrollable
+   * later. Leave it unset and the nearest scrollable ancestor is used, with
+   * `window` as the final fallback.
+   */
   container?: ScrollContainer;
 }
 
@@ -60,6 +62,18 @@ const findScrollableAncestor = (element: HTMLElement): HTMLElement | null => {
   return null;
 };
 
+/**
+ * Registers elements by key and scrolls to them. Pass `register(key)` as the
+ * element's `ref`; it returns the same callback for a key on every render.
+ * `scrollTo(key, options)` scrolls the element into view, smoothly and
+ * aligned to the start unless the options say otherwise.
+ *
+ * With `offset`, it scrolls the element's scroll container instead, so the
+ * element ends up `offset` px below the container's top. The container is
+ * `container` when given, otherwise the nearest scrollable ancestor, and
+ * otherwise the window. `defaultOptions` apply to every call and are read
+ * from the latest render.
+ */
 const useScrollToElements = (defaultOptions?: Options) => {
   const elementsRef = useRef(new Map<ElementKey, HTMLElement>());
   const registerCallbacksRef = useRef(

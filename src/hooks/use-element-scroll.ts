@@ -20,11 +20,21 @@ const scrollPositionEqual = (a: ScrollPosition, b: ScrollPosition) =>
   a.scrollHeight === b.scrollHeight;
 
 interface Options {
-  // How close to the bottom (in px) still counts as "at bottom". Matches
-  // the previous hardcoded value by default.
+  /**
+   * How close to the bottom (in px) still counts as "at bottom". Matches
+   * the previous hardcoded value by default.
+   */
   threshold?: number;
 }
 
+/**
+ * Tracks the scroll position of the element passed to `setRef`: `scrollY`,
+ * `scrollPercentage` (0 to 100), `isAtTop`, `isAtBottom`, `scrollableHeight`,
+ * `clientHeight` and `scrollHeight`. It updates on scroll, and when the
+ * element or its children change size or are added or removed. An element
+ * that doesn't scroll counts as both at the top and at the bottom. Also
+ * returns the current `element`.
+ */
 const useElementScroll = ({ threshold = 1 }: Options = {}) => {
   const [element, setElement] = useState<HTMLElement | null>(null);
   const [scrollPosition, setScrollPosition] = useState<ScrollPosition>({
