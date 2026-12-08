@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
 
-// Returns the value from the *previous* render. Updated in an effect
-// (which runs after render/paint) rather than during render, so the
-// current render still reads whatever was current one render ago.
+/**
+ * Returns `value` as it was on the previous render, or `undefined` on the
+ * first render. It follows every render, not only changes: after two renders
+ * with the same `value`, it returns that value.
+ */
 const usePrevious = <T>(value: T): T | undefined => {
   const ref = useRef<T | undefined>(undefined);
 

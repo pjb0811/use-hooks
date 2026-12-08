@@ -3,10 +3,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import useLatest from './use-latest';
 
 interface Options extends IntersectionObserverInit {
-  // Disconnects for good the first time the target becomes intersecting
-  // — the common "seen once, that's enough" case (lazy loading, entrance
-  // animations, infinite-scroll triggers) that otherwise needs the
-  // consumer to track their own "already fired" flag.
+  /**
+   * Disconnects for good the first time the target becomes intersecting
+   * — the common "seen once, that's enough" case (lazy loading, entrance
+   * animations, infinite-scroll triggers) that otherwise needs the
+   * consumer to track their own "already fired" flag.
+   */
   freezeOnceVisible?: boolean;
 }
 
@@ -15,6 +17,15 @@ interface Result {
   isIntersecting: boolean;
 }
 
+/**
+ * Observes when an element intersects its root (the viewport by default).
+ * Returns `[ref, { entry, isIntersecting }]`; attach `ref` to the element.
+ * Changing `rootMargin`, `threshold` or `root` reconnects the observer, and
+ * an inline options object with the same values doesn't.
+ *
+ * With `freezeOnceVisible`, the observer disconnects for good the first time
+ * the element intersects, and that entry is kept.
+ */
 const useIntersectionObserver = <T extends Element = Element>(
   options?: Options,
 ): [(node: T | null) => void, Result] => {
@@ -30,7 +41,11 @@ const useIntersectionObserver = <T extends Element = Element>(
   // reconnecting only happens when it actually changes, not on every
   // render (the previous version didn't reconnect on options changes at
   // all, so threshold/rootMargin could never be updated at runtime).
-  const observerInitKey = JSON.stringify(observerInit);
+  //
+  // `root` is compared by identity instead: an element serializes to `{}`,
+  // so one root element would give the same key as another (#322).
+  const { root, ...serializableInit } = observerInit;
+  const observerInitKey = JSON.stringify(serializableInit);
   const observerInitRef = useLatest(observerInit);
   const freezeRef = useLatest(freezeOnceVisible);
 
@@ -76,7 +91,7 @@ const useIntersectionObserver = <T extends Element = Element>(
   useEffect(() => {
     connect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [observerInitKey]);
+  }, [observerInitKey, root]);
 
   useEffect(() => {
     return () => {

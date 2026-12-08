@@ -3,13 +3,17 @@ import { type RefObject, useCallback, useSyncExternalStore } from 'react';
 type MediaQueryTarget = RefObject<Element | null> | Element | null;
 
 interface Options {
-  // Returned while `matchMedia` is unreachable — during SSR and on the
-  // hydration render, where guessing wrong only costs one corrected
-  // render once the real value is readable.
+  /**
+   * Returned while `matchMedia` is unreachable — during SSR and on the
+   * hydration render, where guessing wrong only costs one corrected
+   * render once the real value is readable.
+   */
   defaultValue?: boolean;
-  // Pass a ref to an element rendered inside the window the query should
-  // be evaluated against (e.g. a node portaled into an iframe preview,
-  // whose viewport is not the host one). Defaults to the host `window`.
+  /**
+   * Pass a ref to an element rendered inside the window the query should
+   * be evaluated against (e.g. a node portaled into an iframe preview,
+   * whose viewport is not the host one). Defaults to the host `window`.
+   */
   target?: MediaQueryTarget;
 }
 
@@ -32,6 +36,12 @@ const getMediaQueryList = (
   return view?.matchMedia ? view.matchMedia(query) : null;
 };
 
+/**
+ * Returns whether the CSS media query `query` matches, and updates when that
+ * changes. `defaultValue` (false by default) is returned on the server and
+ * during hydration. Pass `target`, an element or a ref to one, to evaluate
+ * the query in that element's window, such as an iframe's.
+ */
 const useMediaQuery = (query: string, options: Options = {}) => {
   const { defaultValue = false, target } = options;
 

@@ -8,20 +8,23 @@ interface UseControllableStateProps<T> {
   onChange?: (value: T) => void;
 }
 
-// Backs a controlled/uncontrolled prop pair (`value`/`defaultValue`/
-// `onChange`) with one hook: falls back to internal state whenever `value`
-// is `undefined`, and always calls `onChange` regardless of which mode is
-// active, so callers don't have to branch on it themselves.
-//
-// `value === undefined` is what marks a render as uncontrolled, so it can't
-// also be used as a real, controlled value of `undefined` — that's an
-// inherent limitation of this "sentinel" style of controlled-state
-// detection (shared by most hooks of this shape, including Radix's own),
-// not something fixable without a different API (e.g. an explicit
-// `controlled` boolean prop instead of inferring it from `value`).
+/**
+ * Backs a controlled/uncontrolled prop pair (`value`, `defaultValue`,
+ * `onChange`) with one piece of state. While `value` is `undefined`, the hook
+ * keeps its own state, starting from `defaultValue`; otherwise it returns
+ * `value`. The setter calls `onChange` in both modes, so callers don't branch
+ * on the mode, and keeps its identity while the mode stays the same.
+ *
+ * `undefined` marks the uncontrolled mode, so it can't be a controlled value.
+ * Switching between the modes logs a warning outside production.
+ */
 function useControllableState<T>(
   props: UseControllableStateProps<T> & { defaultValue: T },
 ): [T, (next: T) => void];
+/**
+ * Without `defaultValue`, the uncontrolled value is `undefined` until the
+ * setter is called. See the overload above for the rest.
+ */
 function useControllableState<T>(
   props: UseControllableStateProps<T>,
 ): [T | undefined, (next: T) => void];
