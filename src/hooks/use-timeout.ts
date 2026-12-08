@@ -2,10 +2,13 @@ import { useCallback, useEffect, useRef } from 'react';
 
 import useLatest from './use-latest';
 
-// `delay === null` means inactive (no timer scheduled) — `0` is a valid,
-// distinct delay, same rule useRecursiveTimeout uses. A bare `if (!delay)`
-// guard (as opposed to `if (delay === null)`) is the classic bug this
-// hook exists to avoid: it silently no-ops for a delay of 0 too.
+/**
+ * Calls `callback` once, `delay` ms after mount or after `delay` changes.
+ * `null` means no timer, and `0` is a real delay. `reset()` starts the timer
+ * over with the current `delay`, and `clear()` cancels it. `callback` is read
+ * from the latest render, so a new inline function doesn't restart the
+ * timer.
+ */
 const useTimeout = (callback: () => void, delay: number | null) => {
   const callbackRef = useLatest(callback);
   const delayRef = useLatest(delay);

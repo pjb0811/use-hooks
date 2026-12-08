@@ -9,18 +9,20 @@ import {
 import useLatest from './use-latest';
 
 interface Options {
-  // How long the press has to last, in ms.
+  /** How long the press has to last, in ms. */
   threshold?: number;
-  // How far the pointer may move from where it went down before the press is
-  // cancelled, in px, so a scroll gesture on a touch screen doesn't count.
+  /**
+   * How far the pointer may move from where it went down before the press is
+   * cancelled, in px, so a scroll gesture on a touch screen doesn't count.
+   */
   moveTolerance?: number;
-  // Also treat holding Enter or Space on the focused element as a press.
+  /** Also treat holding Enter or Space on the focused element as a press. */
   keyboard?: boolean;
-  // With `false` the hook returns no handlers.
+  /** With `false` the hook returns no handlers. */
   enabled?: boolean;
-  // Called when a press starts.
+  /** Called when a press starts. */
   onStart?: () => void;
-  // Called when a press ends before `threshold`.
+  /** Called when a press ends before `threshold`. */
   onCancel?: () => void;
 }
 
@@ -39,15 +41,17 @@ const NO_HANDLERS: Partial<Handlers> = {};
 
 const isPressKey = (key: string) => key === 'Enter' || key === ' ';
 
-// Calls `callback` once a press on the element lasts `threshold` ms. Spread
-// `handlers` onto the element. Pointer events cover mouse, touch and pen;
-// only the primary button starts a press. Releasing, leaving, a
-// `pointercancel` or moving past `moveTolerance` before then cancels it.
-//
-// `isLongPressed()` is true from the moment `callback` fires until the task
-// after the press is released, so a click handler can skip the click that
-// ends a long press and no other. On a `<button>`, Enter fires `click` on keydown, before any long
-// press, so only Space can be told apart that way.
+/**
+ * Calls `callback` once a press on the element lasts `threshold` ms. Spread
+ * `handlers` onto the element. Pointer events cover mouse, touch and pen;
+ * only the primary button starts a press. Releasing, leaving, a
+ * `pointercancel` or moving past `moveTolerance` before then cancels it.
+ *
+ * `isLongPressed()` is true from the moment `callback` fires until the task
+ * after the press is released, so a click handler can skip the click that
+ * ends a long press and no other. On a `<button>`, Enter fires `click` on
+ * keydown, before any long press, so only Space can be told apart that way.
+ */
 const useLongPress = (
   callback: () => void,
   {

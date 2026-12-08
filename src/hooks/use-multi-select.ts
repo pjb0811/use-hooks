@@ -10,6 +10,15 @@ interface SelectionState {
 
 const EMPTY_SELECTION: SelectionState = { selected: new Set(), anchor: null };
 
+/**
+ * Selects indices from a list of `count` items, for checkbox-style multiple
+ * selection. `toggle(index)` adds or removes one index and makes it the
+ * anchor; `toggle(index, true)` (a shift-click) selects the range from the
+ * anchor to `index`, replacing the selection. `clear()` empties the
+ * selection, `replace(indices)` sets it, and `isSelected(index)` checks one
+ * index. Indices outside the list are ignored, and indices past a shrinking
+ * `count` are dropped.
+ */
 const useMultiSelect = (count: number) => {
   const [state, setState] = useState<SelectionState>(EMPTY_SELECTION);
   const [prevCount, setPrevCount] = useState(count);

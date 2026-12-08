@@ -11,16 +11,26 @@ interface Options {
 
 type EventListenerTarget = EventTarget | RefObject<EventTarget | null> | null;
 
+/**
+ * Adds `handler` as a `type` listener on `target` and removes it on unmount.
+ * `target` is `window` by default, or a document, an element, another
+ * `EventTarget`, or a ref to one; an empty ref is retried every frame until
+ * it is filled. `handler` is read from the latest render, so a new inline
+ * function doesn't re-add the listener. `capture`, `passive` and `once` are
+ * passed to `addEventListener`, and `enabled: false` removes the listener.
+ */
 function useEventListener<K extends keyof WindowEventMap>(
   type: K,
   handler: (event: WindowEventMap[K]) => void,
   options?: Options & { target?: Window | null },
 ): void;
+/** Listens on a document or a ref to one. See the first overload. */
 function useEventListener<K extends keyof DocumentEventMap>(
   type: K,
   handler: (event: DocumentEventMap[K]) => void,
   options: Options & { target: Document | RefObject<Document | null> },
 ): void;
+/** Listens on an HTML element or a ref to one. See the first overload. */
 function useEventListener<
   T extends HTMLElement,
   K extends keyof HTMLElementEventMap,
@@ -29,6 +39,7 @@ function useEventListener<
   handler: (event: HTMLElementEventMap[K]) => void,
   options: Options & { target: T | RefObject<T | null> | null },
 ): void;
+/** Listens on an SVG element or a ref to one. See the first overload. */
 function useEventListener<
   T extends SVGElement,
   K extends keyof SVGElementEventMap,
@@ -37,20 +48,17 @@ function useEventListener<
   handler: (event: SVGElementEventMap[K]) => void,
   options: Options & { target: T | RefObject<T | null> | null },
 ): void;
-// Any other target (`MediaQueryList`, `visualViewport`, a custom
-// `EventTarget`), whose events have no map to look the type up in.
+/**
+ * Listens on any other target (`MediaQueryList`, `visualViewport`, a custom
+ * `EventTarget`), whose events have no map to look the type up in, so the
+ * handler receives a plain `Event`. See the first overload.
+ */
 function useEventListener(
   type: string,
   handler: (event: Event) => void,
   options: Options & { target: EventListenerTarget },
 ): void;
 
-// Resolves `target` (default `window`, or a raw EventTarget, or a
-// RefObject pointing at one) and (de)registers `type` on it — the pair of
-// addEventListener/removeEventListener calls duplicated across ui-kit
-// (marquee item) and live-editor (error handlers). `handler` is read
-// through a ref so a fresh function every render doesn't tear down and
-// re-add the listener.
 function useEventListener(
   type: string,
   handler: (event: Event) => void,

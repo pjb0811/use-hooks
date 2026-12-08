@@ -12,10 +12,15 @@ interface Options {
   escape?: boolean;
 }
 
-// Takes the "inside" ref(s) as an argument instead of creating and
-// returning one — lets a caller pass multiple exclusion targets (e.g. a
-// dropdown's trigger button *and* its portaled panel, which live in
-// different DOM subtrees) instead of only ever watching one element.
+/**
+ * Calls `handler` when a press lands outside every element behind `refs`:
+ * one ref, or a list such as a trigger button and its portaled panel. `events`
+ * picks the press events (`pointerdown` by default), and with `escape: true`
+ * the Escape key calls it too. A press counts as inside when the element is
+ * on the event's path, so a node removed during the event or an element in a
+ * shadow root still counts. `handler` and `refs` are read from the latest
+ * render, and `enabled: false` removes the listeners.
+ */
 const useClickOutside = (
   refs: ClickOutsideRef | ClickOutsideRef[],
   handler: (event: ClickOutsideEvent) => void,

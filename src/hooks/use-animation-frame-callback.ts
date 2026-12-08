@@ -3,17 +3,21 @@ import { useEffect, useState } from 'react';
 import useLatest from './use-latest';
 
 interface Options {
-  // The window whose `requestAnimationFrame` is used, for elements that live
-  // in an iframe. Defaults to the global `window`.
+  /**
+   * The window whose `requestAnimationFrame` is used, for elements that live
+   * in an iframe. Defaults to the global `window`.
+   */
   window?: Window;
 }
 
-// Runs `callback` on the next animation frame. `schedule(...args)` requests a
-// frame if none is pending; more calls before it fires replace the arguments
-// instead of adding frames, so the callback runs once per frame with the
-// latest arguments. `cancel()` drops the pending frame, and the hook cancels
-// it on unmount. `schedule` and `cancel` keep their identity across renders,
-// and a callback may call `schedule` again from inside itself.
+/**
+ * Runs `callback` on the next animation frame. `schedule(...args)` requests a
+ * frame if none is pending; more calls before it fires replace the arguments
+ * instead of adding frames, so the callback runs once per frame with the
+ * latest arguments. `cancel()` drops the pending frame, and the hook cancels
+ * it on unmount. `schedule` and `cancel` keep their identity across renders,
+ * and a callback may call `schedule` again from inside itself.
+ */
 const useAnimationFrameCallback = <Args extends unknown[]>(
   callback: (...args: Args) => void,
   options: Options = {},

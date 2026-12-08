@@ -7,6 +7,12 @@ interface Options {
   trailing?: boolean;
 }
 
+/**
+ * Returns `value`, updated at most once per `delay` ms (100 by default) while
+ * it keeps changing. With `leading` (the default), a change after a quiet
+ * period shows at once; with `trailing` (the default), the last value of a
+ * burst shows at the end of the window.
+ */
 const useThrottledValue = <T>(
   value: T,
   delay = 100,
@@ -31,3 +37,6 @@ const useThrottledValue = <T>(
 };
 
 export default useThrottledValue;
+
+/** @deprecated Use `useThrottledValue`, the same hook under its current name. */
+export const useThrottle = useThrottledValue;

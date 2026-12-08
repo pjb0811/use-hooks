@@ -6,27 +6,38 @@ interface Options {
   delay?: number;
   autoInvoke?: boolean;
   leading?: boolean;
-  // Run a call that is still waiting when the component unmounts, instead of
-  // dropping it. For work that must not be lost when its UI goes away, such
-  // as saving the last edit of a field that is being closed.
+  /**
+   * Run a call that is still waiting when the component unmounts, instead of
+   * dropping it. For work that must not be lost when its UI goes away, such
+   * as saving the last edit of a field that is being closed.
+   */
   flushOnUnmount?: boolean;
 }
 
-// The returned function schedules `callback`. Its methods act on a call that
-// is waiting for the delay to pass: `flush` runs it now, `cancel` drops it.
-// Both do nothing when no call is waiting.
+/**
+ * The returned function schedules `callback`. Its methods act on a call that
+ * is waiting for the delay to pass: `flush` runs it now, `cancel` drops it.
+ * Both do nothing when no call is waiting.
+ */
 export interface DebouncedCallback {
   (): void;
   flush: () => void;
   cancel: () => void;
 }
 
-// Auto-invokes `callback` (debounced by `delay`ms) whenever `deps` change,
-// and also returns a stable debounced version of `callback` for manual use.
-// `callback` intentionally takes no arguments — the deps-triggered
-// auto-invoke has no natural argument to supply, so an arg-taking callback
-// here was a latent type hole (it was always invoked with zero args
-// regardless of what the callback's own signature claimed).
+/**
+ * Returns a debounced version of `callback`: each call schedules `callback`
+ * to run `delay` ms (100 by default) after the last call. `flush()` runs a
+ * waiting call now and `cancel()` drops it. The function keeps its identity,
+ * and `callback` and `delay` are read from the latest render. `callback`
+ * takes no arguments.
+ *
+ * With `autoInvoke` (true by default), the hook also schedules `callback`
+ * whenever `deps` change, and with `leading` (true by default) the first of
+ * those runs on mount without waiting. Pass `autoInvoke: false` to call it
+ * only yourself. A waiting call is dropped on unmount unless `flushOnUnmount`
+ * is true.
+ */
 const useDebouncedCallback = (
   callback: () => unknown,
   {
@@ -131,3 +142,6 @@ const useDebouncedCallback = (
 };
 
 export default useDebouncedCallback;
+
+/** @deprecated Use `useDebouncedCallback`, the same hook under its current name. */
+export const useDebounce = useDebouncedCallback;
