@@ -106,6 +106,15 @@ interface UseHistoryStateOptions {
 
 const DEFAULT_LIMIT = 50;
 
+/**
+ * State with undo and redo. `setValue` adds an undo step, `replace` changes
+ * the current value without adding one, and `reset` sets a value and clears
+ * both histories. `setValue` and `replace` drop the redo history and ignore a
+ * value equal (`===`) to the current one.
+ *
+ * The undo history keeps the last `limit` values (50 by default; 0 or less
+ * keeps none). The actions keep their identity across renders.
+ */
 const useHistoryState = <T>(
   initialValue: T,
   options?: UseHistoryStateOptions,

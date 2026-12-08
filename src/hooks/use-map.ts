@@ -1,14 +1,18 @@
 import { useState } from 'react';
 
-// Each action replaces the state with a new `Map`, or keeps the current one
-// when nothing would change.
+/**
+ * Each action replaces the state with a new `Map`, or keeps the current one
+ * when nothing would change.
+ */
 export interface MapActions<K, V> {
   set: (key: K, value: V) => void;
-  // Sets `key` to what `updater` returns for its current value (`undefined`
-  // when missing). Several updates in one event build on each other.
+  /**
+   * Sets `key` to what `updater` returns for its current value (`undefined`
+   * when missing). Several updates in one event build on each other.
+   */
   update: (key: K, updater: (previous: V | undefined) => V) => void;
   delete: (key: K) => void;
-  // Replaces the contents with `entries`.
+  /** Replaces the contents with `entries`. */
   setAll: (entries: Iterable<readonly [K, V]>) => void;
   clear: () => void;
 }
@@ -17,15 +21,17 @@ const hasSameEntries = <K, V>(a: ReadonlyMap<K, V>, b: ReadonlyMap<K, V>) =>
   a.size === b.size &&
   [...a].every(([key, value]) => b.has(key) && Object.is(b.get(key), value));
 
-// Holds key-value pairs in state. Every change produces a new `Map`, so the
-// value works as a dependency and with `memo`; an action that changes
-// nothing (values compared with `Object.is`) keeps the current one.
-// `initial` (an iterable of entries or a function returning one) is read on
-// the first render only, as with `useState`.
-//
-// The actions object and each action keep one identity for the life of the
-// component. `delete` is a reserved word, so call it as `actions.delete(x)`
-// or rename it when destructuring (`{ delete: remove }`).
+/**
+ * Holds key-value pairs in state. Every change produces a new `Map`, so the
+ * value works as a dependency and with `memo`; an action that changes
+ * nothing (values compared with `Object.is`) keeps the current one.
+ * `initial` (an iterable of entries or a function returning one) is read on
+ * the first render only, as with `useState`.
+ *
+ * The actions object and each action keep one identity for the life of the
+ * component. `delete` is a reserved word, so call it as `actions.delete(x)`
+ * or rename it when destructuring (`{ delete: remove }`).
+ */
 const useMap = <K, V>(
   initial?: Iterable<readonly [K, V]> | (() => Iterable<readonly [K, V]>),
 ): [ReadonlyMap<K, V>, MapActions<K, V>] => {
