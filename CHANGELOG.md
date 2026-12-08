@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.8.2
+
+### Patch Changes
+
+- 32cc4c4: `useIntersectionObserver` reconnects when `root` changes from one element to another. It compared the options as JSON, where every element serializes to `{}`, so the observer kept the first root.
+- 801271b: The Events & interaction and Timing hooks (`useEventListener`, `useDocumentVisibility`, `useIdle`, `useOnlineStatus`, `useBeforeUnload`, `useHoverOrFocusWithin`, `useClickOutside`, `useKeyPress`, `useRovingFocus`, `useLongPress`, `useSplitResize`, `useFileDrop`, `useFileToDataUrl`, `useDebouncedCallback`, `useDebouncedValue`, `useThrottledValue`, `useThrottledCallback`, `useTimeout`, `useInterval`, `useRecursiveTimeout`, `useAnimationFrameCallback`) and `useMultiSelect` ship JSDoc in their type declarations. The deprecated aliases `useDebounce` and `useThrottle` are marked `@deprecated`, so editors strike them through and point to `useDebouncedCallback` and `useThrottledValue`.
+- 49fe5e4: The Scroll & position and Observers hooks (`useWindowScroll`, `useElementScroll`, `useElementPosition`, `useResponsiveSize`, `useViewport`, `useScrollToElements`, `useBodyScrollLock`, `useIntersectionObserver`, `useResizeObserver`, `useMutationObserver`) ship JSDoc in their type declarations, so editors show what each hook does and what its options mean on hover.
+- fe318ff: The State and Utility hooks (`useLocalStorage`, `useSessionStorage`, `useHistoryState`, `useControllableState`, `useHash`, `usePendingCommit`, `usePrevious`, `useToggle`, `useSet`, `useMap`, `useMergedRef`, `useImage`, `useAsync`, `useMediaQuery`, `useFullscreen`, `useCopyToClipboard`, `useLatest`, `useStableValue`) ship JSDoc in their type declarations, so editors show what each hook does and what its options mean on hover.
+- a31a032: `useMultiSelect`'s shift `toggle` extends the range from the anchor set by a `toggle` earlier in the same event, instead of acting as a plain toggle. `toggle` also keeps its identity while the anchor moves; it changes only with `count`.
+- 08cd65c: `react-dom` is no longer a peer dependency: no hook imports it, so apps aren't asked to install it for this package. The package's `homepage` now points to the docs site, https://use-hooks-lab.vercel.app.
+
 ## 4.8.1
 
 ### Patch Changes
