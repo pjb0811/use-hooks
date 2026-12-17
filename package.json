@@ -1,6 +1,6 @@
 {
   "name": "@jbpark/use-hooks",
-  "version": "4.8.1",
+  "version": "4.8.2",
   "description": "A collection of reusable React 19 hooks for common UI and interaction patterns",
   "keywords": [
     "react",
