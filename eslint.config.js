@@ -19,5 +19,12 @@ export default tseslint.config([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    rules: {
+      // Shared coding-style rules: braces on every if/else (section E), no
+      // nested ternaries and no `enum` (section K).
+      curly: ['error', 'all'],
+      'no-nested-ternary': 'error',
+      'no-restricted-syntax': ['error', 'TSEnumDeclaration'],
+    },
   },
 ]);
