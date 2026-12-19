@@ -8,6 +8,15 @@ import Section from './section';
 const GOOD_SRC = 'https://picsum.photos/seed/use-hooks/320/200';
 const BAD_SRC = 'https://this-domain-does-not-exist-123456.invalid/broken.png';
 
+type Status = 'loading' | 'error' | 'loaded' | 'idle';
+
+const STATUS_COLORS = {
+  loading: 'primary',
+  error: 'danger',
+  loaded: 'success',
+  idle: 'default',
+} as const;
+
 const ImageDemo = () => {
   const [src, setSrc] = useState(GOOD_SRC);
   const { loading, error, loaded, naturalSize, retry, attemptCount } = useImage(
@@ -17,21 +26,24 @@ const ImageDemo = () => {
     },
   );
 
-  const status = loading
-    ? 'loading'
-    : error
-      ? 'error'
-      : loaded
-        ? 'loaded'
-        : 'idle';
-  const statusColor =
-    status === 'loading'
-      ? 'primary'
-      : status === 'error'
-        ? 'danger'
-        : status === 'loaded'
-          ? 'success'
-          : 'default';
+  const getStatus = (): Status => {
+    if (loading) {
+      return 'loading';
+    }
+
+    if (error) {
+      return 'error';
+    }
+
+    if (loaded) {
+      return 'loaded';
+    }
+
+    return 'idle';
+  };
+
+  const status = getStatus();
+  const statusColor = STATUS_COLORS[status];
 
   return (
     <Section description="Tracks image loading state (loading/loaded/error) and provides a retry. error is a real Error (with the original event as its cause), naturalSize reports the loaded image's intrinsic width and height, and attemptCount is exposed for building retry UI.">
