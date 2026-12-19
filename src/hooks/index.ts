@@ -26,6 +26,7 @@ export { default as useFullscreen } from './use-fullscreen';
 export { default as useHistoryState } from './use-history-state';
 export { default as useHoverOrFocusWithin } from './use-hover-or-focus-within';
 export { default as useIntersectionObserver } from './use-intersection-observer';
+export { default as useIsClient } from './use-is-client';
 export { default as useInterval } from './use-interval';
 export { default as useResponsiveSize } from './use-responsive-size';
 export { default as useImage } from './use-image';

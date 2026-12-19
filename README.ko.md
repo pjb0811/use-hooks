@@ -117,6 +117,7 @@ function MyComponent() {
 | `useImage`                  | 이미지 사전로드 및 `loading`/`error`(`Error`)/`loaded`/`naturalSize`/`attemptCount`/`retry` 노출              |
 | `useAsync`                  | deps가 바뀔 때 비동기 작업을 실행하고 `{ value, error, status }`를 유지, 지난 실행은 abort 후 무시            |
 | `useMediaQuery`             | `matchMedia`로 CSS 미디어 쿼리 추적 (SSR 안전, iframe/포털 창을 위한 `target` 옵션)                           |
+| `useIsClient`               | 서버와 hydration에서는 `false`, 그 뒤에는 `true`; 브라우저에서만 아는 내용을 hydration 불일치 없이 렌더       |
 | `useFullscreen`             | 요소를 전체 화면으로 표시, `{ ref, isFullscreen, isSupported, enter, exit, toggle, error }` 반환 (SSR 안전)   |
 | `useCopyToClipboard`        | `navigator.clipboard`로 텍스트 복사, `{ copy, copied, error }`를 반환하고 `resetDelay` 뒤에 `copied`를 초기화 |
 | `useLatest`                 | 최신 렌더의 값을 항상 담고 있는 ref를 반환                                                                    |
