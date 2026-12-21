@@ -10,8 +10,8 @@
 
 1. 새 훅은 `src/hooks/{kebab-case-name}.ts`에 추가합니다 (서브디렉토리가 아니라 평평한 named file). 파일명은 케밥 케이스를 씁니다 (예: 훅 이름 `useClickOutside` → 파일 `use-click-outside.ts`).
 2. 훅 이름(export 이름)은 반드시 `use`로 시작하는 camelCase를 씁니다. (예: `useClickOutside`)
-3. 훅은 `default export`를 사용합니다.
-4. `src/hooks/index.ts`에 named export를 추가합니다.
+3. 훅은 named export(`export const useClickOutside = ...`)로 내보냅니다. `default export`는 쓰지 않습니다.
+4. `src/hooks/index.ts`에 `export { useClickOutside } from './use-click-outside';` 형태로 재export를 추가합니다.
 5. 외부 노출은 `src/index.ts`의 `export * from './hooks';` 체인을 유지합니다.
 6. 데모 페이지도 함께 추가합니다: `website/src/demo/{kebab-case-name}-demo.tsx` + 해당 카테고리 문서(`website/docs/hooks/*.mdx`)에 `@site/src/demo/...` import와 렌더링 추가 (기존 훅 데모 참고). 사용 예시 스니펫은 데모 컴포넌트가 아니라 MDX의 ` ```tsx ` 코드블록으로 데모 바로 아래에 씁니다.
 7. 훅과 같은 위치에 테스트 `src/hooks/{kebab-case-name}.test.ts`를 추가하고 `pnpm test`가 통과하는지 확인합니다. 테스트 러너는 Vitest(jsdom)이고 훅은 `@testing-library/react`의 `renderHook`으로 테스트합니다. 예시: `src/hooks/use-local-storage.test.ts`.
@@ -44,14 +44,14 @@
 
 모든 pjb0811 저장소가 함께 쓰는 결정과 절차는 공개 저장소 [`pjb0811/skills`](https://github.com/pjb0811/skills)에 있습니다. 결정(커밋 메시지와 이슈·PR의 언어·형식, 트레일러와 생성 도구 문구 금지, 코드 스타일 기본값)은 전역 지침 [`global/CLAUDE.md`](https://github.com/pjb0811/skills/blob/main/global/CLAUDE.md)(`~/.claude/CLAUDE.md`로 링크)에, 절차는 아래 전역 Claude Code 스킬에 있습니다. 이 파일은 그 내용을 되풀이하지 않습니다.
 
-| 스킬                                  | 용도                                                                                                                                                    |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `commit`, `pr`, `issue`               | 커밋 메시지, PR·이슈 본문                                                                                                                               |
-| `coding-style`                        | 컨벤션, 일괄 리네임, 주석(C), boolean 이름(D), 중괄호(E), 서브컴포넌트 구조(F), 빈 줄(G), 컴포넌트 내부 순서(H), 기능 단위 하위 폴더(I), 긴 클래스명(J) |
-| `changesets-release`, `publish-check` | 릴리스 흐름과 배포 전 점검                                                                                                                              |
-| `shared-library-first`                | 재사용 UI는 ui-kit, 훅은 use-hooks에 먼저 구현                                                                                                          |
-| `ref-verification`                    | 저장소 상태를 작업 트리가 아니라 git ref 기준으로 확인                                                                                                  |
-| `repo-settings`                       | 저장소 GitHub 설정(머지 방식, auto-merge, 기본 브랜치 ruleset)을 표준에 맞춤                                                                            |
+| 스킬                                  | 용도                                                                                                                                                                                   |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `commit`, `pr`, `issue`               | 커밋 메시지, PR·이슈 본문                                                                                                                                                              |
+| `coding-style`                        | 컨벤션, 일괄 리네임, 주석(C), boolean 이름(D), 중괄호(E), 서브컴포넌트 구조(F), 빈 줄(G), 컴포넌트 내부 순서(H), 기능 단위 하위 폴더(I), 긴 클래스명(J), 함수·export·타입 작성 방식(K) |
+| `changesets-release`, `publish-check` | 릴리스 흐름과 배포 전 점검                                                                                                                                                             |
+| `shared-library-first`                | 재사용 UI는 ui-kit, 훅은 use-hooks에 먼저 구현                                                                                                                                         |
+| `ref-verification`                    | 저장소 상태를 작업 트리가 아니라 git ref 기준으로 확인                                                                                                                                 |
+| `repo-settings`                       | 저장소 GitHub 설정(머지 방식, auto-merge, 기본 브랜치 ruleset)을 표준에 맞춤                                                                                                           |
 
 ### 저장소 스킬
 
