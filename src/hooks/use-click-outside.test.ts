@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useClickOutside from './use-click-outside';
+import { useClickOutside } from './use-click-outside';
 
 const fire = (type: string, target: EventTarget) => {
   target.dispatchEvent(new MouseEvent(type, { bubbles: true }));

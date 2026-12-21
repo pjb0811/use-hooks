@@ -35,7 +35,7 @@ interface Options {
  * that doesn't scroll counts as both at the top and at the bottom. Also
  * returns the current `element`.
  */
-const useElementScroll = ({ threshold = 1 }: Options = {}) => {
+export const useElementScroll = ({ threshold = 1 }: Options = {}) => {
   const [element, setElement] = useState<HTMLElement | null>(null);
   const [scrollPosition, setScrollPosition] = useState<ScrollPosition>({
     scrollY: 0,
@@ -141,5 +141,3 @@ const useElementScroll = ({ threshold = 1 }: Options = {}) => {
 
   return { ...scrollPosition, element, setRef };
 };
-
-export default useElementScroll;

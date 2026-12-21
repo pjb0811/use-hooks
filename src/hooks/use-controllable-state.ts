@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface UseControllableStateProps<T> {
   value?: T;
@@ -18,17 +18,17 @@ interface UseControllableStateProps<T> {
  * `undefined` marks the uncontrolled mode, so it can't be a controlled value.
  * Switching between the modes logs a warning outside production.
  */
-function useControllableState<T>(
+export function useControllableState<T>(
   props: UseControllableStateProps<T> & { defaultValue: T },
 ): [T, (next: T) => void];
 /**
  * Without `defaultValue`, the uncontrolled value is `undefined` until the
  * setter is called. See the overload above for the rest.
  */
-function useControllableState<T>(
+export function useControllableState<T>(
   props: UseControllableStateProps<T>,
 ): [T | undefined, (next: T) => void];
-function useControllableState<T>({
+export function useControllableState<T>({
   value,
   defaultValue,
   onChange,
@@ -82,5 +82,3 @@ function useControllableState<T>({
 
   return [currentValue, setValue];
 }
-
-export default useControllableState;

@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import useKeyPress from './use-key-press';
+import { useKeyPress } from './use-key-press';
 
 const press = (
   init: KeyboardEventInit,

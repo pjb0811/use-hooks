@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import useAsync from './use-async';
+import { useAsync } from './use-async';
 
 // A promise to settle by hand, plus the signal its task received.
 const deferred = <T>() => {

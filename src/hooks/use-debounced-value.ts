@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
  * Returns `value` once it has stopped changing for `delay` ms (100 by
  * default). The first render returns `value` itself.
  */
-const useDebouncedValue = <T>(value: T, delay = 100): T => {
+export const useDebouncedValue = <T>(value: T, delay = 100): T => {
   const [debouncedValue, setDebouncedValue] = useState(value);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -22,5 +22,3 @@ const useDebouncedValue = <T>(value: T, delay = 100): T => {
 
   return debouncedValue;
 };
-
-export default useDebouncedValue;

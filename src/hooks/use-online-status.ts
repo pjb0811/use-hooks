@@ -20,7 +20,5 @@ const getServerSnapshot = () => true;
  * `true` doesn't mean a given server is reachable, only that the browser is
  * connected to some network.
  */
-const useOnlineStatus = () =>
+export const useOnlineStatus = () =>
   useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-export default useOnlineStatus;

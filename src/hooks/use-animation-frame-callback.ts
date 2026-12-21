@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Options {
   /**
@@ -18,7 +18,7 @@ interface Options {
  * it on unmount. `schedule` and `cancel` keep their identity across renders,
  * and a callback may call `schedule` again from inside itself.
  */
-const useAnimationFrameCallback = <Args extends unknown[]>(
+export const useAnimationFrameCallback = <Args extends unknown[]>(
   callback: (...args: Args) => void,
   options: Options = {},
 ) => {
@@ -63,5 +63,3 @@ const useAnimationFrameCallback = <Args extends unknown[]>(
 
   return controls;
 };
-
-export default useAnimationFrameCallback;

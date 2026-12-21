@@ -1,6 +1,6 @@
 import { type RefObject, useEffect } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 type KeyPressTarget =
   | RefObject<HTMLElement | null>
@@ -151,7 +151,7 @@ const resolveTarget = (target: KeyPressTarget): EventTarget | null => {
  * and `preventDefault` calls it on a match. `handler` is read from the latest
  * render.
  */
-const useKeyPress = (
+export const useKeyPress = (
   combo: string | string[],
   handler: (event: KeyboardEvent) => void,
   options: Options = {},
@@ -243,5 +243,3 @@ const useKeyPress = (
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, comboKey, target, preventDefault, ignore]);
 };
-
-export default useKeyPress;

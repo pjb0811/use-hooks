@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Options {
   onDrop?: (files: File[]) => void;
@@ -50,7 +50,7 @@ const matchesAccept = (file: File, accept?: string): boolean => {
  * children included. `disabled` ignores drags and drops. Pair it with
  * `useFileToDataUrl` to read a dropped file.
  */
-const useFileDrop = <T extends HTMLElement = HTMLElement>(
+export const useFileDrop = <T extends HTMLElement = HTMLElement>(
   options: Options = {},
 ) => {
   const { onDrop, accept, multiple = true, disabled = false } = options;
@@ -176,5 +176,3 @@ const useFileDrop = <T extends HTMLElement = HTMLElement>(
 
   return { dropRef, isDragging };
 };
-
-export default useFileDrop;

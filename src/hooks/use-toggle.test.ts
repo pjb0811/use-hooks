@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import useToggle from './use-toggle';
+import { useToggle } from './use-toggle';
 
 describe('useToggle', () => {
   it('starts as false by default', () => {

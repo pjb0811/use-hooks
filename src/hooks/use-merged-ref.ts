@@ -13,7 +13,7 @@ type MergeableRef<T> =
  * detaches, and the other refs are reset to `null` at the same time. Pass the
  * same number of refs on every render.
  */
-const useMergedRef = <T>(...refs: MergeableRef<T>[]) => {
+export const useMergedRef = <T>(...refs: MergeableRef<T>[]) => {
   return useCallback((node: T | null) => {
     // Per-ref cleanups, aligned to `refs` by index: a function ref that
     // returns its own cleanup keeps it here, everything else is undefined.
@@ -62,5 +62,3 @@ const useMergedRef = <T>(...refs: MergeableRef<T>[]) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo
   }, refs);
 };
-
-export default useMergedRef;

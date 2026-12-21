@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import useHoverOrFocusWithin from './use-hover-or-focus-within';
+import { useHoverOrFocusWithin } from './use-hover-or-focus-within';
 
 type Props = NonNullable<Parameters<typeof useHoverOrFocusWithin>[0]>;
 

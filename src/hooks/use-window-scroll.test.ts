@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useWindowScroll from './use-window-scroll';
+import { useWindowScroll } from './use-window-scroll';
 
 const setScroll = ({
   x = 0,

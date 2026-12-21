@@ -66,10 +66,8 @@ const setHash = (next: string, { replace = false }: SetHashOptions = {}) => {
  * `history.pushState` or `replaceState` fires no `hashchange`, so the hook
  * doesn't see it until the next `hashchange`.
  */
-const useHash = () => {
+export const useHash = () => {
   const hash = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   return [hash, setHash] as const;
 };
-
-export default useHash;

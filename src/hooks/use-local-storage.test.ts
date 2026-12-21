@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import useLocalStorage from './use-local-storage';
+import { useLocalStorage } from './use-local-storage';
 
 describe('useLocalStorage', () => {
   it('returns the initial value and seeds the key when it is unset', () => {

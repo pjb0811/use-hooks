@@ -42,7 +42,7 @@ const getMediaQueryList = (
  * during hydration. Pass `target`, an element or a ref to one, to evaluate
  * the query in that element's window, such as an iframe's.
  */
-const useMediaQuery = (query: string, options: Options = {}) => {
+export const useMediaQuery = (query: string, options: Options = {}) => {
   const { defaultValue = false, target } = options;
 
   const subscribe = useCallback(
@@ -74,5 +74,3 @@ const useMediaQuery = (query: string, options: Options = {}) => {
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 };
-
-export default useMediaQuery;

@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import useFileToDataUrl from './use-file-to-data-url';
+import { useFileToDataUrl } from './use-file-to-data-url';
 
 describe('useFileToDataUrl', () => {
   afterEach(() => {

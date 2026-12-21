@@ -1,6 +1,6 @@
 import { type RefObject, useCallback, useRef } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 type ElementKey = string;
 
@@ -74,7 +74,7 @@ const findScrollableAncestor = (element: HTMLElement): HTMLElement | null => {
  * otherwise the window. `defaultOptions` apply to every call and are read
  * from the latest render.
  */
-const useScrollToElements = (defaultOptions?: Options) => {
+export const useScrollToElements = (defaultOptions?: Options) => {
   const elementsRef = useRef(new Map<ElementKey, HTMLElement>());
   const registerCallbacksRef = useRef(
     new Map<ElementKey, (node: HTMLElement | null) => void>(),
@@ -165,5 +165,3 @@ const useScrollToElements = (defaultOptions?: Options) => {
 
   return { register, scrollTo };
 };
-
-export default useScrollToElements;

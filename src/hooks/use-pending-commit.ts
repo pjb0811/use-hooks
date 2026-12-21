@@ -59,7 +59,7 @@ const createRecordStore = <B, P>() => {
  * built during render. It is cleared in an effect, so a write made from an
  * effect declared before this hook in the same commit is cleared right away.
  */
-const usePendingCommit = <B, P>(base: B): PendingCommit<P> => {
+export const usePendingCommit = <B, P>(base: B): PendingCommit<P> => {
   const [store] = useState(createRecordStore<B, P>);
 
   useEffect(() => {
@@ -85,5 +85,3 @@ const usePendingCommit = <B, P>(base: B): PendingCommit<P> => {
     [store, base],
   );
 };
-
-export default usePendingCommit;

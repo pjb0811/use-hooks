@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { installMatchMedia } from '../test-utils/match-media';
-import useMediaQuery from './use-media-query';
+import { useMediaQuery } from './use-media-query';
 
 describe('useMediaQuery', () => {
   let media: ReturnType<typeof installMatchMedia>;

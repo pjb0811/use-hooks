@@ -19,7 +19,7 @@ const EMPTY_SELECTION: SelectionState = { selected: new Set(), anchor: null };
  * index. Indices outside the list are ignored, and indices past a shrinking
  * `count` are dropped.
  */
-const useMultiSelect = (count: number) => {
+export const useMultiSelect = (count: number) => {
   const [state, setState] = useState<SelectionState>(EMPTY_SELECTION);
   const [prevCount, setPrevCount] = useState(count);
 
@@ -127,5 +127,3 @@ const useMultiSelect = (count: number) => {
     replace,
   } as const;
 };
-
-export default useMultiSelect;

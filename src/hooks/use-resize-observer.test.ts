@@ -6,7 +6,7 @@ import {
   installResizeObserver,
   lastOf,
 } from '../test-utils/observers';
-import useResizeObserver from './use-resize-observer';
+import { useResizeObserver } from './use-resize-observer';
 
 describe('useResizeObserver', () => {
   let Observer: typeof FakeResizeObserver;

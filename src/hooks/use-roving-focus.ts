@@ -1,6 +1,6 @@
 import { type FocusEvent, type KeyboardEvent, useRef } from 'react';
 
-import useControllableState from './use-controllable-state';
+import { useControllableState } from './use-controllable-state';
 
 interface Options {
   /** Number of items in the group. */
@@ -52,7 +52,7 @@ const isRtl = (element: Element) =>
  * compose them with the returned `onKeyDown`. When `count` shrinks below the
  * active index, the last item becomes the active one.
  */
-const useRovingFocus = ({
+export const useRovingFocus = ({
   count,
   orientation = 'vertical',
   loop = true,
@@ -166,5 +166,3 @@ const useRovingFocus = ({
 
   return { activeIndex, getItemProps };
 };
-
-export default useRovingFocus;

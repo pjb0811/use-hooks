@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useScrollToElements from './use-scroll-to-elements';
+import { useScrollToElements } from './use-scroll-to-elements';
 
 const rectAt = (top: number) =>
   ({ top, bottom: top + 10, left: 0, right: 10 }) as DOMRect;

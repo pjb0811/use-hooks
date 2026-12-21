@@ -36,7 +36,7 @@ interface Options {
  * every 500 ms, and takes the height from whichever measurement matches the
  * visible area.
  */
-const useViewport = (options: Options = {}) => {
+export const useViewport = (options: Options = {}) => {
   const { isInApp = false, debounce = 100 } = options;
 
   const [viewport, setViewport] = useState<ViewportInfo>({
@@ -159,5 +159,3 @@ const useViewport = (options: Options = {}) => {
 
   return viewport;
 };
-
-export default useViewport;

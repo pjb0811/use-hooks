@@ -3,7 +3,7 @@ import { createElement, memo } from 'react';
 import { act, render, renderHook, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import useMap, { type MapActions } from './use-map';
+import { type MapActions, useMap } from './use-map';
 
 describe('useMap', () => {
   it('starts empty without an initial value', () => {

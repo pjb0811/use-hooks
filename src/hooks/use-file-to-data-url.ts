@@ -5,7 +5,7 @@ import { useCallback } from 'react';
  * with the reader's error when reading fails. The function keeps its
  * identity across renders.
  */
-const useFileToDataUrl = () => {
+export const useFileToDataUrl = () => {
   const readAsDataUrl = useCallback((file: File): Promise<string> => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -28,5 +28,3 @@ const useFileToDataUrl = () => {
 
   return readAsDataUrl;
 };
-
-export default useFileToDataUrl;

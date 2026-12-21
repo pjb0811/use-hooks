@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Options {
   /**
@@ -18,7 +18,7 @@ interface Options {
  * the loop. A rejected promise is logged, and the loop goes on unless
  * `stopOnError` is true. `callback` is read from the latest render.
  */
-const useRecursiveTimeout = <T>(
+export const useRecursiveTimeout = <T>(
   callback: () => Promise<T> | void,
   delay: number | null,
   options: Options = {},
@@ -63,5 +63,3 @@ const useRecursiveTimeout = <T>(
     };
   }, [delay, savedCallback, savedStopOnError]);
 };
-
-export default useRecursiveTimeout;
