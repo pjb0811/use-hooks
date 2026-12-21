@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Options {
   /** With `false` the hook returns no handlers and every flag stays `false`. */
@@ -35,7 +35,7 @@ const NO_HANDLERS: Partial<Handlers> = {};
  * `handlers` onto the container. Leaving with the pointer does not end the
  * state while focus is still inside, and the reverse.
  */
-const useHoverOrFocusWithin = ({
+export const useHoverOrFocusWithin = ({
   enabled = true,
   onActiveChange,
 }: Options = {}) => {
@@ -91,5 +91,3 @@ const useHoverOrFocusWithin = ({
     handlers,
   };
 };
-
-export default useHoverOrFocusWithin;

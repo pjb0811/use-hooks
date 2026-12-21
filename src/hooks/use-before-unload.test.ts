@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import useBeforeUnload from './use-before-unload';
+import { useBeforeUnload } from './use-before-unload';
 
 const dispatchBeforeUnload = () => {
   const event = new Event('beforeunload', { cancelable: true });

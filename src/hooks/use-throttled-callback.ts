@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Options {
   leading?: boolean;
@@ -15,7 +15,7 @@ interface Options {
  * arguments. The function keeps its identity, `callback` and the options are
  * read from the latest render, and a waiting call is dropped on unmount.
  */
-const useThrottledCallback = <Args extends unknown[]>(
+export const useThrottledCallback = <Args extends unknown[]>(
   callback: (...args: Args) => void,
   delay = 100,
   { leading = true, trailing = true }: Options = {},
@@ -87,5 +87,3 @@ const useThrottledCallback = <Args extends unknown[]>(
 
   return stableThrottledCallback;
 };
-
-export default useThrottledCallback;

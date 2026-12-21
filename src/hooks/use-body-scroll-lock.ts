@@ -133,7 +133,7 @@ const unlockScroll = (token: symbol) => {
  * iOS, a touch move that starts on the page background is also blocked;
  * scrollable elements inside the locked content keep scrolling.
  */
-const useBodyScrollLock = (enabled: boolean = true) => {
+export const useBodyScrollLock = (enabled: boolean = true) => {
   useEffect(() => {
     if (typeof window === 'undefined' || !enabled) {
       return;
@@ -175,5 +175,3 @@ const useBodyScrollLock = (enabled: boolean = true) => {
     };
   }, [enabled]);
 };
-
-export default useBodyScrollLock;

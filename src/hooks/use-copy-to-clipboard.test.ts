@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useCopyToClipboard from './use-copy-to-clipboard';
+import { useCopyToClipboard } from './use-copy-to-clipboard';
 
 const setClipboard = (writeText: ((text: string) => Promise<void>) | null) => {
   Object.defineProperty(navigator, 'clipboard', {

@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useRecursiveTimeout from './use-recursive-timeout';
+import { useRecursiveTimeout } from './use-recursive-timeout';
 
 const advance = (ms: number) =>
   act(async () => {

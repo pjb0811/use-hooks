@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useAnimationFrameCallback from './use-animation-frame-callback';
+import { useAnimationFrameCallback } from './use-animation-frame-callback';
 
 const nextFrame = () =>
   act(() => {

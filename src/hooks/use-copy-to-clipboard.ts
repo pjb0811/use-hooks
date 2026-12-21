@@ -15,7 +15,7 @@ interface Options {
  * time. `error` is the last failure (no Clipboard API, permission denied, an
  * insecure context) until the next successful copy.
  */
-const useCopyToClipboard = ({ resetDelay = 1500 }: Options = {}) => {
+export const useCopyToClipboard = ({ resetDelay = 1500 }: Options = {}) => {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   // Counts successful copies, so a copy made while `copied` is already `true`
@@ -55,5 +55,3 @@ const useCopyToClipboard = ({ resetDelay = 1500 }: Options = {}) => {
 
   return { copy, copied, error };
 };
-
-export default useCopyToClipboard;

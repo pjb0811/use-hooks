@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import useThrottledCallback from './use-throttled-callback';
+import { useThrottledCallback } from './use-throttled-callback';
 
 interface Options {
   leading?: boolean;
@@ -13,7 +13,7 @@ interface Options {
  * period shows at once; with `trailing` (the default), the last value of a
  * burst shows at the end of the window.
  */
-const useThrottledValue = <T>(
+export const useThrottledValue = <T>(
   value: T,
   delay = 100,
   options: Options = {},
@@ -35,8 +35,6 @@ const useThrottledValue = <T>(
 
   return throttledValue;
 };
-
-export default useThrottledValue;
 
 /** @deprecated Use `useThrottledValue`, the same hook under its current name. */
 export const useThrottle = useThrottledValue;

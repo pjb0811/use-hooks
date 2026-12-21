@@ -6,7 +6,7 @@ import {
   installIntersectionObserver,
   lastOf,
 } from '../test-utils/observers';
-import useIntersectionObserver from './use-intersection-observer';
+import { useIntersectionObserver } from './use-intersection-observer';
 
 const entry = (isIntersecting: boolean) =>
   ({ isIntersecting }) as Partial<IntersectionObserverEntry>;

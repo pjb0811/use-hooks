@@ -3,7 +3,7 @@ import { createElement, memo } from 'react';
 import { act, render, renderHook, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import useSet, { type SetActions } from './use-set';
+import { type SetActions, useSet } from './use-set';
 
 describe('useSet', () => {
   it('starts empty without an initial value', () => {

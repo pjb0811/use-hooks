@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useDebouncedCallback from './use-debounced-callback';
+import { useDebouncedCallback } from './use-debounced-callback';
 
 describe('useDebouncedCallback', () => {
   beforeEach(() => {

@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useViewport from './use-viewport';
+import { useViewport } from './use-viewport';
 
 const setWindow = (width: number, height: number) => {
   Object.defineProperty(window, 'innerWidth', {

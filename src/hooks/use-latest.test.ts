@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 describe('useLatest', () => {
   beforeEach(() => {

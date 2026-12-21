@@ -18,7 +18,5 @@ const getServerSnapshot = () => true;
  * `'visible'`). Pair it with a timer to pause work in a background tab, for
  * example `useInterval(refresh, visible ? 5000 : null)`.
  */
-const useDocumentVisibility = () =>
+export const useDocumentVisibility = () =>
   useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-export default useDocumentVisibility;

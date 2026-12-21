@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import useStableValue from './use-stable-value';
+import { useStableValue } from './use-stable-value';
 
 const render = <T>(value: T, isEqual?: (previous: T, next: T) => boolean) =>
   renderHook(({ value }) => useStableValue(value, isEqual), {

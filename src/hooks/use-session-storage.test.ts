@@ -1,8 +1,8 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import useLocalStorage from './use-local-storage';
-import useSessionStorage from './use-session-storage';
+import { useLocalStorage } from './use-local-storage';
+import { useSessionStorage } from './use-session-storage';
 
 describe('useSessionStorage', () => {
   it('reads and writes sessionStorage', () => {

@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import useFileDrop from './use-file-drop';
+import { useFileDrop } from './use-file-drop';
 
 const file = (name: string, type: string) => new File(['x'], name, { type });
 

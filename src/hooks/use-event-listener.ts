@@ -1,6 +1,6 @@
 import { type RefObject, useEffect } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Options {
   capture?: boolean;
@@ -19,19 +19,19 @@ type EventListenerTarget = EventTarget | RefObject<EventTarget | null> | null;
  * function doesn't re-add the listener. `capture`, `passive` and `once` are
  * passed to `addEventListener`, and `enabled: false` removes the listener.
  */
-function useEventListener<K extends keyof WindowEventMap>(
+export function useEventListener<K extends keyof WindowEventMap>(
   type: K,
   handler: (event: WindowEventMap[K]) => void,
   options?: Options & { target?: Window | null },
 ): void;
 /** Listens on a document or a ref to one. See the first overload. */
-function useEventListener<K extends keyof DocumentEventMap>(
+export function useEventListener<K extends keyof DocumentEventMap>(
   type: K,
   handler: (event: DocumentEventMap[K]) => void,
   options: Options & { target: Document | RefObject<Document | null> },
 ): void;
 /** Listens on an HTML element or a ref to one. See the first overload. */
-function useEventListener<
+export function useEventListener<
   T extends HTMLElement,
   K extends keyof HTMLElementEventMap,
 >(
@@ -40,7 +40,7 @@ function useEventListener<
   options: Options & { target: T | RefObject<T | null> | null },
 ): void;
 /** Listens on an SVG element or a ref to one. See the first overload. */
-function useEventListener<
+export function useEventListener<
   T extends SVGElement,
   K extends keyof SVGElementEventMap,
 >(
@@ -53,13 +53,13 @@ function useEventListener<
  * `EventTarget`), whose events have no map to look the type up in, so the
  * handler receives a plain `Event`. See the first overload.
  */
-function useEventListener(
+export function useEventListener(
   type: string,
   handler: (event: Event) => void,
   options: Options & { target: EventListenerTarget },
 ): void;
 
-function useEventListener(
+export function useEventListener(
   type: string,
   handler: (event: Event) => void,
   options: Options & { target?: EventListenerTarget } = {},
@@ -122,5 +122,3 @@ function useEventListener(
     };
   }, [type, target, capture, passive, once, enabled, handlerRef]);
 }
-
-export default useEventListener;

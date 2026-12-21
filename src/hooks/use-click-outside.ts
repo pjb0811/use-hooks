@@ -1,6 +1,6 @@
 import { type RefObject, useEffect } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 type ClickOutsideRef = RefObject<HTMLElement | null> | null | undefined;
 
@@ -21,7 +21,7 @@ interface Options {
  * shadow root still counts. `handler` and `refs` are read from the latest
  * render, and `enabled: false` removes the listeners.
  */
-const useClickOutside = (
+export const useClickOutside = (
   refs: ClickOutsideRef | ClickOutsideRef[],
   handler: (event: ClickOutsideEvent) => void,
   options: Options = {},
@@ -104,5 +104,3 @@ const useClickOutside = (
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, escape, eventsKey]);
 };
-
-export default useClickOutside;

@@ -1,6 +1,6 @@
 import { type DependencyList, useEffect, useState } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Options {
   /** While false the task doesn't run and `status` is `'idle'`. */
@@ -36,7 +36,7 @@ const isSameDeps = (a: DependencyList, b: DependencyList) =>
  * with Suspense fits better. This hook is for work that must start after
  * commit without suspending the tree.
  */
-const useAsync = <T>(
+export const useAsync = <T>(
   task: (signal: AbortSignal) => Promise<T>,
   deps: DependencyList,
   { enabled = true }: Options = {},
@@ -100,5 +100,3 @@ const useAsync = <T>(
 
   return state;
 };
-
-export default useAsync;

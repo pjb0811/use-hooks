@@ -1,4 +1,4 @@
-import useEventListener from './use-event-listener';
+import { useEventListener } from './use-event-listener';
 
 /**
  * Asks the browser to confirm before the page unloads (closing the tab,
@@ -8,7 +8,7 @@ import useEventListener from './use-event-listener';
  * since a `beforeunload` listener can keep the page out of the back/forward
  * cache. In-app navigation is left to the router's own blocker.
  */
-const useBeforeUnload = (enabled: boolean) => {
+export const useBeforeUnload = (enabled: boolean) => {
   useEventListener(
     'beforeunload',
     event => {
@@ -19,5 +19,3 @@ const useBeforeUnload = (enabled: boolean) => {
     { enabled },
   );
 };
-
-export default useBeforeUnload;

@@ -10,7 +10,7 @@ import { type RefObject, useEffect, useState } from 'react';
  * as a node portaled into an iframe), to track that window instead of the
  * host one. The hook waits for the ref to be filled.
  */
-const useWindowScroll = (targetRef?: RefObject<Element | null>) => {
+export const useWindowScroll = (targetRef?: RefObject<Element | null>) => {
   const [state, setState] = useState({
     x: 0,
     y: 0,
@@ -156,5 +156,3 @@ const useWindowScroll = (targetRef?: RefObject<Element | null>) => {
 
   return state;
 };
-
-export default useWindowScroll;
