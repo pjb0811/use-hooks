@@ -6,7 +6,7 @@ import {
   installResizeObserver,
   lastOf,
 } from '../test-utils/observers';
-import useElementPosition from './use-element-position';
+import { useElementPosition } from './use-element-position';
 
 const rect = (top: number, left = 0, width = 100, height = 50) =>
   ({

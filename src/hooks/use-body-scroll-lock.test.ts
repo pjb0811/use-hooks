@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useBodyScrollLock from './use-body-scroll-lock';
+import { useBodyScrollLock } from './use-body-scroll-lock';
 
 const setViewport = ({
   scrollY = 0,

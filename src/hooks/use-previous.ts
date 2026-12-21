@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
  * first render. It follows every render, not only changes: after two renders
  * with the same `value`, it returns that value.
  */
-const usePrevious = <T>(value: T): T | undefined => {
+export const usePrevious = <T>(value: T): T | undefined => {
   const ref = useRef<T | undefined>(undefined);
 
   useEffect(() => {
@@ -24,5 +24,3 @@ const usePrevious = <T>(value: T): T | undefined => {
   // eslint-disable-next-line react-hooks/refs
   return ref.current;
 };
-
-export default usePrevious;

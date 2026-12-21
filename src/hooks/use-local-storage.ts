@@ -1,4 +1,4 @@
-import createStorageHook from './create-storage-hook';
+import { createStorageHook } from './create-storage-hook';
 
 /**
  * Keeps a JSON value in `localStorage` under `key`, and returns it with a
@@ -11,6 +11,7 @@ import createStorageHook from './create-storage-hook';
  * returns `initialValue` and logs errors instead of throwing. On the server
  * it returns `initialValue`.
  */
-const useLocalStorage = createStorageHook(() => localStorage, 'localStorage');
-
-export default useLocalStorage;
+export const useLocalStorage = createStorageHook(
+  () => localStorage,
+  'localStorage',
+);

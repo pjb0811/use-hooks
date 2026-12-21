@@ -31,7 +31,7 @@ const hasSameValues = <T>(a: ReadonlySet<T>, b: ReadonlySet<T>) =>
  * component. `delete` is a reserved word, so call it as `actions.delete(x)`
  * or rename it when destructuring (`{ delete: remove }`).
  */
-const useSet = <T>(
+export const useSet = <T>(
   initial?: Iterable<T> | (() => Iterable<T>),
 ): [ReadonlySet<T>, SetActions<T>] => {
   const [values, setValues] = useState<ReadonlySet<T>>(
@@ -85,5 +85,3 @@ const useSet = <T>(
 
   return [values, actions];
 };
-
-export default useSet;

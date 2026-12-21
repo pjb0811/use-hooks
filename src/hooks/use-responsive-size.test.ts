@@ -6,7 +6,7 @@ import {
   installResizeObserver,
   lastOf,
 } from '../test-utils/observers';
-import useResponsiveSize from './use-responsive-size';
+import { useResponsiveSize } from './use-responsive-size';
 
 const setWindow = (width: number, height = 800) => {
   Object.defineProperty(window, 'innerWidth', {

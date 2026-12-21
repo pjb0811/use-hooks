@@ -1,6 +1,6 @@
 import { type RefObject, useEffect } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 type Target<T extends Node> = RefObject<T | null> | T | null | undefined;
 
@@ -23,7 +23,7 @@ const resolveTarget = <T extends Node>(target: Target<T>): T | null => {
  * ref is retried every frame until it is filled. `enabled: false` disconnects
  * the observer. `callback` is read from the latest render.
  */
-const useMutationObserver = <T extends Node>(
+export const useMutationObserver = <T extends Node>(
   target: Target<T>,
   callback: MutationCallback,
   options: Options = {},
@@ -87,5 +87,3 @@ const useMutationObserver = <T extends Node>(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target, enabled, optionsKey]);
 };
-
-export default useMutationObserver;

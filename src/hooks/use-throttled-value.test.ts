@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useThrottledValue from './use-throttled-value';
+import { useThrottledValue } from './use-throttled-value';
 
 const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 

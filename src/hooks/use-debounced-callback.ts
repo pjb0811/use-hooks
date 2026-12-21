@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Options {
   delay?: number;
@@ -38,7 +38,7 @@ export interface DebouncedCallback {
  * only yourself. A waiting call is dropped on unmount unless `flushOnUnmount`
  * is true.
  */
-const useDebouncedCallback = (
+export const useDebouncedCallback = (
   callback: () => unknown,
   {
     delay = 100,
@@ -140,8 +140,6 @@ const useDebouncedCallback = (
 
   return stableDebouncedCallback;
 };
-
-export default useDebouncedCallback;
 
 /** @deprecated Use `useDebouncedCallback`, the same hook under its current name. */
 export const useDebounce = useDebouncedCallback;

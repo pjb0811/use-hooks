@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useTimeout from './use-timeout';
+import { useTimeout } from './use-timeout';
 
 describe('useTimeout', () => {
   beforeEach(() => {

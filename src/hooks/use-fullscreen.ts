@@ -19,7 +19,7 @@ const subscribeNothing = () => () => {};
  * element, so they leave another element's full screen alone. `ref`,
  * `enter`, `exit` and `toggle` keep their identity across renders.
  */
-const useFullscreen = <T extends HTMLElement = HTMLElement>() => {
+export const useFullscreen = <T extends HTMLElement = HTMLElement>() => {
   const [element, setElement] = useState<T | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const elementRef = useRef<T | null>(null);
@@ -102,5 +102,3 @@ const useFullscreen = <T extends HTMLElement = HTMLElement>() => {
 
   return { ref, isFullscreen, isSupported, enter, exit, toggle, error };
 };
-
-export default useFullscreen;

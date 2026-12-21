@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react';
  * effect, so an effect that runs earlier in the same commit can still see
  * the previous value.
  */
-const useLatest = <T>(value: T) => {
+export const useLatest = <T>(value: T) => {
   const ref = useRef(value);
 
   useEffect(() => {
@@ -17,5 +17,3 @@ const useLatest = <T>(value: T) => {
 
   return ref;
 };
-
-export default useLatest;

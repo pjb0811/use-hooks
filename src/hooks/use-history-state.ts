@@ -115,7 +115,7 @@ const DEFAULT_LIMIT = 50;
  * The undo history keeps the last `limit` values (50 by default; 0 or less
  * keeps none). The actions keep their identity across renders.
  */
-const useHistoryState = <T>(
+export const useHistoryState = <T>(
   initialValue: T,
   options?: UseHistoryStateOptions,
 ) => {
@@ -160,5 +160,3 @@ const useHistoryState = <T>(
     canRedo: state.future.length > 0,
   } as const;
 };
-
-export default useHistoryState;

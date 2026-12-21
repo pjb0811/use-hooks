@@ -9,7 +9,7 @@ import {
 } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import useRovingFocus from './use-roving-focus';
+import { useRovingFocus } from './use-roving-focus';
 
 type Options = Parameters<typeof useRovingFocus>[0];
 

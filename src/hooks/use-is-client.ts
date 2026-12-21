@@ -15,7 +15,5 @@ const getServerSnapshot = () => false;
  * preference) can wait for `true` without a hydration mismatch. A component
  * rendered only on the client gets `true` on its first render.
  */
-const useIsClient = () =>
+export const useIsClient = () =>
   useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-export default useIsClient;

@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useFullscreen from './use-fullscreen';
+import { useFullscreen } from './use-fullscreen';
 
 // jsdom has no Fullscreen API, so `document.fullscreenElement`,
 // `document.fullscreenEnabled`, `requestFullscreen` and `exitFullscreen` are

@@ -3,7 +3,7 @@ import type { KeyboardEvent, PointerEvent } from 'react';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import useSplitResize from './use-split-resize';
+import { useSplitResize } from './use-split-resize';
 
 type Props = Parameters<typeof useSplitResize>[0];
 

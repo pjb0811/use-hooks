@@ -6,7 +6,7 @@ import {
   useRef,
 } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Options {
   /** How long the press has to last, in ms. */
@@ -52,7 +52,7 @@ const isPressKey = (key: string) => key === 'Enter' || key === ' ';
  * ends a long press and no other. On a `<button>`, Enter fires `click` on
  * keydown, before any long press, so only Space can be told apart that way.
  */
-const useLongPress = (
+export const useLongPress = (
   callback: () => void,
   {
     threshold = 500,
@@ -207,5 +207,3 @@ const useLongPress = (
 
   return result;
 };
-
-export default useLongPress;

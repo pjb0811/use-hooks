@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useImage from './use-image';
+import { useImage } from './use-image';
 
 // jsdom never loads images, so `Image` is replaced with a class that records
 // each instance and lets a test finish its load or error by hand.

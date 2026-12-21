@@ -6,7 +6,7 @@ import {
   installResizeObserver,
   lastOf,
 } from '../test-utils/observers';
-import useElementScroll from './use-element-scroll';
+import { useElementScroll } from './use-element-scroll';
 
 const setMetrics = (
   element: HTMLElement,

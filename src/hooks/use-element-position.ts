@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 
-import useAnimationFrameCallback from './use-animation-frame-callback';
-import useLatest from './use-latest';
+import { useAnimationFrameCallback } from './use-animation-frame-callback';
+import { useLatest } from './use-latest';
 
 type ElementReference<T> = string | RefObject<T> | (() => T | null);
 
@@ -58,7 +58,7 @@ const rectsEqual = (a: DOMRect | null, b: DOMRect | null) => {
  * `null` whenever `rect` is. See the next overload for how the element is
  * found and when the rect updates.
  */
-function useElementPosition<T>(
+export function useElementPosition<T>(
   elementRef: ElementReference<T>,
   options: Options<T> & { withElement: true },
 ): ElementPosition<T>;
@@ -78,11 +78,11 @@ function useElementPosition<T>(
  * listeners. `mutation` adds options to the DOM watch, for a target revealed
  * by an attribute.
  */
-function useElementPosition<T>(
+export function useElementPosition<T>(
   elementRef: ElementReference<T>,
   options?: Options<T> & { withElement?: false },
 ): DOMRect | null;
-function useElementPosition<T>(
+export function useElementPosition<T>(
   elementRef: ElementReference<T>,
   options: Options<T> = {},
 ): ElementPosition<T> | DOMRect | null {
@@ -237,5 +237,3 @@ function useElementPosition<T>(
 
   return options.withElement === true ? position : position.rect;
 }
-
-export default useElementPosition;

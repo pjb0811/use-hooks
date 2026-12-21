@@ -21,7 +21,7 @@ interface Options {
  * restarts the timer while the user is active, so moving the mouse doesn't
  * render the component again. A new `timeout` restarts the timer.
  */
-const useIdle = (
+export const useIdle = (
   timeout: number,
   { events = DEFAULT_EVENTS, initialState = false }: Options = {},
 ) => {
@@ -71,5 +71,3 @@ const useIdle = (
 
   return idle;
 };
-
-export default useIdle;

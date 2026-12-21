@@ -7,8 +7,8 @@ import {
   useState,
 } from 'react';
 
-import useControllableState from './use-controllable-state';
-import useLatest from './use-latest';
+import { useControllableState } from './use-controllable-state';
+import { useLatest } from './use-latest';
 
 interface Options {
   /**
@@ -73,7 +73,7 @@ const isRtl = (element: HTMLElement | null) =>
  * size is measured from there and Left and Right swap. The handlers keep
  * their identity across renders.
  */
-const useSplitResize = ({
+export const useSplitResize = ({
   defaultSize = 50,
   minSize = 0,
   maxSize = 100,
@@ -242,5 +242,3 @@ const useSplitResize = ({
     separatorProps,
   };
 };
-
-export default useSplitResize;

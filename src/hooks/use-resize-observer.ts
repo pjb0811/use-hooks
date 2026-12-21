@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Size {
   width: number;
@@ -18,7 +18,7 @@ interface Options {
  * breakpoints, scroll state or a viewport-relative rect, see
  * `useResponsiveSize`, `useElementScroll` and `useElementPosition`.
  */
-const useResizeObserver = <T extends Element = Element>(
+export const useResizeObserver = <T extends Element = Element>(
   options?: Options,
 ): [(node: T | null) => void, Size | null] => {
   const box = options?.box ?? 'content-box';
@@ -102,5 +102,3 @@ const useResizeObserver = <T extends Element = Element>(
 
   return [ref, size];
 };
-
-export default useResizeObserver;

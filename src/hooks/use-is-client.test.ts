@@ -5,7 +5,7 @@ import { renderToString } from 'react-dom/server';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import useIsClient from './use-is-client';
+import { useIsClient } from './use-is-client';
 
 const Probe = () => (useIsClient() ? 'client' : 'server');
 

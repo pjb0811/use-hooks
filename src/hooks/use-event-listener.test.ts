@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useEventListener from './use-event-listener';
+import { useEventListener } from './use-event-listener';
 
 describe('useEventListener', () => {
   afterEach(() => {

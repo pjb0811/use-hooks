@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface Options extends IntersectionObserverInit {
   /**
@@ -26,7 +26,7 @@ interface Result {
  * With `freezeOnceVisible`, the observer disconnects for good the first time
  * the element intersects, and that entry is kept.
  */
-const useIntersectionObserver = <T extends Element = Element>(
+export const useIntersectionObserver = <T extends Element = Element>(
   options?: Options,
 ): [(node: T | null) => void, Result] => {
   const { freezeOnceVisible = false, ...observerInit } = options ?? {};
@@ -101,5 +101,3 @@ const useIntersectionObserver = <T extends Element = Element>(
 
   return [ref, { entry, isIntersecting: entry?.isIntersecting ?? false }];
 };
-
-export default useIntersectionObserver;

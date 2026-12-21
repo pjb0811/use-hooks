@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useMutationObserver from './use-mutation-observer';
+import { useMutationObserver } from './use-mutation-observer';
 
 // MutationObserver callbacks run in a microtask, so wait for one.
 const change = (mutate: () => void) =>

@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import useMultiSelect from './use-multi-select';
+import { useMultiSelect } from './use-multi-select';
 
 const sorted = (set: Set<number>) => [...set].sort((a, b) => a - b);
 

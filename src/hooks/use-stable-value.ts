@@ -56,7 +56,7 @@ const shallowEqual = (a: unknown, b: unknown) => {
  * comparison and is read from the current render. A changed `value` is
  * returned in the same render it changes in.
  */
-const useStableValue = <T>(
+export const useStableValue = <T>(
   value: T,
   isEqual: (previous: T, next: T) => boolean = shallowEqual,
 ): T => {
@@ -71,5 +71,3 @@ const useStableValue = <T>(
 
   return value;
 };
-
-export default useStableValue;

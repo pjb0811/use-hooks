@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 /**
  * Calls `callback` once, `delay` ms after mount or after `delay` changes.
@@ -9,7 +9,7 @@ import useLatest from './use-latest';
  * from the latest render, so a new inline function doesn't restart the
  * timer.
  */
-const useTimeout = (callback: () => void, delay: number | null) => {
+export const useTimeout = (callback: () => void, delay: number | null) => {
   const callbackRef = useLatest(callback);
   const delayRef = useLatest(delay);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -45,5 +45,3 @@ const useTimeout = (callback: () => void, delay: number | null) => {
 
   return { reset, clear };
 };
-
-export default useTimeout;

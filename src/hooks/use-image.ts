@@ -17,7 +17,7 @@ interface NaturalSize {
  * (0 times and 1000 ms by default), and `attemptCount` counts those retries.
  * `retry()` starts over from the first attempt. An empty `src` loads nothing.
  */
-const useImage = (src: string, options: Options = {}) => {
+export const useImage = (src: string, options: Options = {}) => {
   const { retryCount = 0, retryDelay = 1000 } = options;
 
   const [loading, setLoading] = useState(() => Boolean(src));
@@ -128,5 +128,3 @@ const useImage = (src: string, options: Options = {}) => {
     attemptCount,
   };
 };
-
-export default useImage;

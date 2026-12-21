@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import useThrottledCallback from './use-throttled-callback';
+import { useThrottledCallback } from './use-throttled-callback';
 
 describe('useThrottledCallback', () => {
   beforeEach(() => {

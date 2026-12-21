@@ -6,7 +6,7 @@ import {
   useState,
 } from 'react';
 
-import useDebouncedCallback from './use-debounced-callback';
+import { useDebouncedCallback } from './use-debounced-callback';
 
 type Breakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
@@ -99,7 +99,7 @@ const measureViewport = () => ({
  * The first size is measured before paint; later changes are debounced by
  * `delay` ms (100 by default).
  */
-const useResponsiveSize = <T extends HTMLElement>(options?: Options) => {
+export const useResponsiveSize = <T extends HTMLElement>(options?: Options) => {
   const { delay = 100, container, viewport = false } = options || {};
 
   const [element, setElement] = useState<T | null>(null);
@@ -207,5 +207,3 @@ const useResponsiveSize = <T extends HTMLElement>(options?: Options) => {
     ref,
   };
 };
-
-export default useResponsiveSize;

@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import useHistoryState from './use-history-state';
+import { useHistoryState } from './use-history-state';
 
 describe('useHistoryState', () => {
   it('starts with the initial value and no history', () => {

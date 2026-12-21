@@ -32,7 +32,7 @@ const hasSameEntries = <K, V>(a: ReadonlyMap<K, V>, b: ReadonlyMap<K, V>) =>
  * component. `delete` is a reserved word, so call it as `actions.delete(x)`
  * or rename it when destructuring (`{ delete: remove }`).
  */
-const useMap = <K, V>(
+export const useMap = <K, V>(
   initial?: Iterable<readonly [K, V]> | (() => Iterable<readonly [K, V]>),
 ): [ReadonlyMap<K, V>, MapActions<K, V>] => {
   const [entries, setEntries] = useState<ReadonlyMap<K, V>>(
@@ -79,5 +79,3 @@ const useMap = <K, V>(
 
   return [entries, actions];
 };
-
-export default useMap;

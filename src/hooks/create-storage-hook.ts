@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
-import useLatest from './use-latest';
+import { useLatest } from './use-latest';
 
 interface CacheEntry<T> {
   raw: string | null;
@@ -18,7 +18,7 @@ interface CacheEntry<T> {
 // cache and one subscriber list. That is what makes same-tab sync possible:
 // the native `storage` event only reaches other documents, so same-tab updates
 // are broadcast by `notify()`.
-const createStorageHook = (getStorage: () => Storage, name: string) => {
+export const createStorageHook = (getStorage: () => Storage, name: string) => {
   const cache = new Map<string, CacheEntry<unknown>>();
   const listeners = new Map<string, Set<() => void>>();
 
@@ -171,5 +171,3 @@ const createStorageHook = (getStorage: () => Storage, name: string) => {
     return [storedValue, setValue] as const;
   };
 };
-
-export default createStorageHook;

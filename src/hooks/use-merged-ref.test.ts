@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import useMergedRef from './use-merged-ref';
+import { useMergedRef } from './use-merged-ref';
 
 type Merge = Parameters<typeof useMergedRef<HTMLDivElement>>;
 
