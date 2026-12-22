@@ -26,6 +26,7 @@ export { useFullscreen } from './use-fullscreen';
 export { useHistoryState } from './use-history-state';
 export { useHoverOrFocusWithin } from './use-hover-or-focus-within';
 export { useIntersectionObserver } from './use-intersection-observer';
+export { useIsClient } from './use-is-client';
 export { useInterval } from './use-interval';
 export { useResponsiveSize } from './use-responsive-size';
 export { useImage } from './use-image';

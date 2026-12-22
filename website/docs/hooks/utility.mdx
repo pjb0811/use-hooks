@@ -8,6 +8,7 @@ import AsyncDemo from '@site/src/demo/use-async-demo';
 import CopyToClipboardDemo from '@site/src/demo/use-copy-to-clipboard-demo';
 import FullscreenDemo from '@site/src/demo/use-fullscreen-demo';
 import ImageDemo from '@site/src/demo/use-image-demo';
+import IsClientDemo from '@site/src/demo/use-is-client-demo';
 import LatestDemo from '@site/src/demo/use-latest-demo';
 import MediaQueryDemo from '@site/src/demo/use-media-query-demo';
 import MergedRefDemo from '@site/src/demo/use-merged-ref-demo';
@@ -86,6 +87,21 @@ const isWide = useMediaQuery('(min-width: 768px)', {
   defaultValue: true,
 });
 ```
+
+## useIsClient {/* #use-is-client */}
+
+<IsClientDemo />
+
+```tsx
+const isClient = useIsClient();
+
+// The server and the hydration render both get `false`, so this matches the
+// server's HTML, and the browser-only content appears right after.
+return isClient ? <ColorSchemeToggle /> : <ToggleSkeleton />;
+```
+
+`useIsClient` returns `false` on the server and during hydration, and `true`
+after. A component rendered only on the client gets `true` on its first render.
 
 ## useFullscreen {/* #use-fullscreen */}
 
