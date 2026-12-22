@@ -161,11 +161,13 @@ export const useLongPress = (
       onBlur: end,
     };
 
-    const handlers: Partial<Handlers> = !enabled
-      ? NO_HANDLERS
-      : keyboard
-        ? { ...pointerHandlers, ...keyboardHandlers }
-        : pointerHandlers;
+    let handlers: Partial<Handlers> = pointerHandlers;
+
+    if (!enabled) {
+      handlers = NO_HANDLERS;
+    } else if (keyboard) {
+      handlers = { ...pointerHandlers, ...keyboardHandlers };
+    }
 
     return {
       handlers,

@@ -139,7 +139,9 @@ export const useViewport = (options: Options = {}) => {
 
     return () => {
       clearTimeout(timeoutId);
-      if (intervalId) clearInterval(intervalId);
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
 
       events.forEach(event => {
         window.removeEventListener(
