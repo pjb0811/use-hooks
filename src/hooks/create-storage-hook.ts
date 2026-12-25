@@ -7,7 +7,7 @@ interface CacheEntry<T> {
   value: T;
 }
 
-// Builds a `[value, setValue]` hook for one Web Storage area. `getStorage` is
+// Builds a `[value, setValue, removeValue]` hook for one Web Storage area. `getStorage` is
 // called on use, not at creation, so the module can load where the storage
 // global does not exist (SSR).
 //
@@ -168,6 +168,18 @@ export const createStorageHook = (getStorage: () => Storage, name: string) => {
       [key, initialValueRef],
     );
 
-    return [storedValue, setValue] as const;
+    // The seed effect depends on `key` alone, so it doesn't write the initial
+    // value back after a removal.
+    const removeValue = useCallback(() => {
+      try {
+        getStorage().removeItem(key);
+        cache.delete(key);
+        notify(key);
+      } catch (e) {
+        console.error(`Error removing ${name} key "${key}":`, e);
+      }
+    }, [key]);
+
+    return [storedValue, setValue, removeValue] as const;
   };
 };
