@@ -115,7 +115,7 @@ function MyComponent() {
 | `useRecursiveTimeout`       | Recursively schedule async/sync callbacks                                                                                             |
 | `useMergedRef`              | Merge multiple object/callback refs into one callback ref                                                                             |
 | `useImage`                  | Preload an image and expose `loading`/`error` (an `Error`)/`loaded`/`naturalSize`/`attemptCount`/`retry`                              |
-| `useAsync`                  | Run an async task when deps change and keep `{ value, error, status }`; stale runs are aborted and ignored                            |
+| `useAsync`                  | Run an async task when deps change and keep `{ value, error, status, rerun }`; stale runs are aborted and ignored                     |
 | `useMediaQuery`             | Track a CSS media query via `matchMedia` (SSR-safe, optional `target` for iframe/portal windows)                                      |
 | `useIsClient`               | `false` on the server and during hydration, `true` after; renders browser-only content without a hydration mismatch                   |
 | `useFullscreen`             | Show an element full screen; returns `{ ref, isFullscreen, isSupported, enter, exit, toggle, error }` (SSR-safe)                      |

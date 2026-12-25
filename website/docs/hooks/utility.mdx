@@ -49,11 +49,13 @@ const aspectRatio = naturalSize && naturalSize.width / naturalSize.height;
 <AsyncDemo />
 
 ```tsx
-const { value, error, status } = useAsync(
+const { value, error, status, rerun } = useAsync(
   signal => fetch(`/api/items/${id}`, { signal }).then(res => res.json()),
   [id],
   { enabled: id !== null },
 );
+
+<button onClick={rerun}>Retry</button>;
 ```
 
 Reach for React's `use()` with Suspense first when the promise can be created
@@ -70,8 +72,13 @@ on to `fetch` or anything else that can stop early. `value` is the result of
 the last run that succeeded and stays while a new run is pending or fails, so
 the view doesn't flash empty. `error` holds the last rejection until the next
 run starts. `task` is read from the latest render, so an inline function
-doesn't run it again; only `deps` and `enabled` do. There is no cache, dedupe
-or retry; use a data-fetching library such as TanStack Query for those.
+doesn't run it again; only `deps`, `enabled` and `rerun` do.
+
+`rerun()` runs the task again with the same `deps`, for a "Retry" or "Refresh"
+button. It aborts a run that is still pending, keeps the last `value` while the
+new one is, and does nothing while `enabled` is `false`. There is no cache,
+dedupe or automatic retry; use a data-fetching library such as TanStack Query
+for those.
 
 ## useMediaQuery {/* #use-media-query */}
 
