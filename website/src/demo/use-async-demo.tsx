@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Input, Tag } from '@jbpark/ui-kit';
+import { Button, Input, Tag } from '@jbpark/ui-kit';
 
 import { useAsync } from '../../../src/hooks';
 import Section from './section';
@@ -27,14 +27,14 @@ const search = (query: string, signal: AbortSignal) =>
 const AsyncDemo = () => {
   const [query, setQuery] = useState('react');
 
-  const { value, error, status } = useAsync(
+  const { value, error, status, rerun } = useAsync(
     signal => search(query, signal),
     [query],
     { enabled: query !== '' },
   );
 
   return (
-    <Section description="Runs an async task whenever its inputs change and keeps the outcome in state. A run whose inputs changed before it finished is aborted and ignored, so the latest query always wins. Clear the input to disable it; type an x to make it fail.">
+    <Section description="Runs an async task whenever its inputs change and keeps the outcome in state. A run whose inputs changed before it finished is aborted and ignored, so the latest query always wins. Clear the input to disable it; type an x to make it fail. Run again repeats the task for the same query.">
       <Input
         value={query}
         onChange={e => setQuery(e.target.value)}
@@ -46,6 +46,9 @@ const AsyncDemo = () => {
         </div>
         <div>Value: {value ?? '(none)'}</div>
         <div>Error: {error ? error.message : '(none)'}</div>
+      </div>
+      <div className="demo-actions">
+        <Button onClick={rerun}>Run again</Button>
       </div>
     </Section>
   );

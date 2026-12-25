@@ -1,4 +1,11 @@
-import { type DependencyList, useEffect, useState } from 'react';
+import {
+  type DependencyList,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import { useLatest } from './use-latest';
 
@@ -15,6 +22,15 @@ interface AsyncState<T> {
   error: Error | null;
 }
 
+interface AsyncResult<T> extends AsyncState<T> {
+  /**
+   * Aborts the running task, if any, and runs the task again with the same
+   * `deps`. Does nothing while `enabled` is false. Keeps one identity for the
+   * life of the component.
+   */
+  rerun: () => void;
+}
+
 const toError = (e: unknown) => (e instanceof Error ? e : new Error(String(e)));
 
 const isSameDeps = (a: DependencyList, b: DependencyList) =>
@@ -29,8 +45,8 @@ const isSameDeps = (a: DependencyList, b: DependencyList) =>
  * `value` is the result of the last run that succeeded: it stays while a new
  * run is pending or fails, so a view doesn't flash empty. `error` is the last
  * run's rejection until the next run starts. `task` is read from the latest
- * render, so passing a new inline function doesn't run it again; only `deps`
- * and `enabled` do.
+ * render, so passing a new inline function doesn't run it again; only `deps`,
+ * `enabled` and `rerun()` do. Call `rerun` from a "Retry" or "Refresh" button.
  *
  * For a promise created outside render (a cache or a loader), React's `use()`
  * with Suspense fits better. This hook is for work that must start after
@@ -40,21 +56,29 @@ export const useAsync = <T>(
   task: (signal: AbortSignal) => Promise<T>,
   deps: DependencyList,
   { enabled = true }: Options = {},
-): AsyncState<T> => {
+): AsyncResult<T> => {
   const [state, setState] = useState<AsyncState<T>>({
     status: enabled ? 'pending' : 'idle',
     value: undefined,
     error: null,
   });
-  // The `deps` and `enabled` the current status belongs to.
-  const [tracked, setTracked] = useState({ deps, enabled });
+  // Goes up by one for each `rerun()`, so the effect below runs again.
+  const [runCount, setRunCount] = useState(0);
+  // The inputs the current status belongs to.
+  const [tracked, setTracked] = useState({ deps, enabled, runCount });
+  const controllerRef = useRef<AbortController | null>(null);
 
   const taskRef = useLatest(task);
+  const enabledRef = useLatest(enabled);
 
   // Marks the new run as pending in the same render its inputs change,
   // instead of rendering the previous run's status once more.
-  if (enabled !== tracked.enabled || !isSameDeps(deps, tracked.deps)) {
-    setTracked({ deps, enabled });
+  if (
+    enabled !== tracked.enabled ||
+    runCount !== tracked.runCount ||
+    !isSameDeps(deps, tracked.deps)
+  ) {
+    setTracked({ deps, enabled, runCount });
     setState(previous => ({
       ...previous,
       status: enabled ? 'pending' : 'idle',
@@ -62,12 +86,26 @@ export const useAsync = <T>(
     }));
   }
 
+  const rerun = useCallback(() => {
+    if (!enabledRef.current) {
+      return;
+    }
+
+    // Aborted here, not only in the effect's cleanup, so a run that settles
+    // before the next render is already ignored.
+    controllerRef.current?.abort();
+    setRunCount(count => count + 1);
+  }, [enabledRef]);
+
   useEffect(() => {
     if (!enabled) {
       return;
     }
 
     const controller = new AbortController();
+
+    controllerRef.current = controller;
+
     let promise: Promise<T>;
 
     try {
@@ -96,7 +134,7 @@ export const useAsync = <T>(
     return () => controller.abort();
     // `deps` is the caller's dependency list, spread like React's own.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [...deps, enabled, taskRef]);
+  }, [...deps, enabled, runCount, taskRef]);
 
-  return state;
+  return useMemo(() => ({ ...state, rerun }), [state, rerun]);
 };
