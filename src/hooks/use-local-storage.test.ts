@@ -116,4 +116,83 @@ describe('useLocalStorage', () => {
     getItem.mockRestore();
     error.mockRestore();
   });
+
+  describe('removeValue', () => {
+    it('deletes the key and returns the initial value', () => {
+      const { result, rerender } = renderHook(() =>
+        useLocalStorage('key', 'light'),
+      );
+
+      act(() => result.current[1]('dark'));
+      act(() => result.current[2]());
+
+      expect(result.current[0]).toBe('light');
+      expect(localStorage.getItem('key')).toBeNull();
+
+      rerender();
+
+      expect(localStorage.getItem('key')).toBeNull();
+    });
+
+    it('updates every hook for the same key', () => {
+      const first = renderHook(() => useLocalStorage('key', 0));
+      const second = renderHook(() => useLocalStorage('key', 0));
+
+      act(() => first.result.current[1](3));
+      act(() => first.result.current[2]());
+
+      expect(first.result.current[0]).toBe(0);
+      expect(second.result.current[0]).toBe(0);
+      expect(localStorage.getItem('key')).toBeNull();
+    });
+
+    it('lets setValue store a value again, starting from the initial value', () => {
+      const { result } = renderHook(() => useLocalStorage('key', 1));
+
+      act(() => result.current[1](5));
+      act(() => result.current[2]());
+      act(() => result.current[1](value => value + 1));
+
+      expect(result.current[0]).toBe(2);
+      expect(localStorage.getItem('key')).toBe('2');
+    });
+
+    it('seeds the key again when a hook for it mounts', () => {
+      const { result, unmount } = renderHook(() => useLocalStorage('key', 1));
+
+      act(() => result.current[2]());
+      unmount();
+      renderHook(() => useLocalStorage('key', 1));
+
+      expect(localStorage.getItem('key')).toBe('1');
+    });
+
+    it('keeps its identity across renders', () => {
+      const { result, rerender } = renderHook(() => useLocalStorage('key', 1));
+      const removeValue = result.current[2];
+
+      rerender();
+
+      expect(result.current[2]).toBe(removeValue);
+    });
+
+    it('logs and keeps the value when removing fails', () => {
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const removeItem = vi
+        .spyOn(Storage.prototype, 'removeItem')
+        .mockImplementation(() => {
+          throw new DOMException('denied', 'SecurityError');
+        });
+      const { result } = renderHook(() => useLocalStorage('key', 1));
+
+      act(() => result.current[1](2));
+      act(() => result.current[2]());
+
+      expect(result.current[0]).toBe(2);
+      expect(error).toHaveBeenCalled();
+
+      removeItem.mockRestore();
+      error.mockRestore();
+    });
+  });
 });
