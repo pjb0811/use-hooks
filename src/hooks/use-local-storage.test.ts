@@ -167,6 +167,47 @@ describe('useLocalStorage', () => {
       expect(localStorage.getItem('key')).toBe('1');
     });
 
+    it('returns an initial value that changes after the removal', () => {
+      const { result, rerender } = renderHook(
+        ({ initialValue }) => useLocalStorage('key', initialValue),
+        { initialProps: { initialValue: 'light' } },
+      );
+
+      act(() => result.current[2]());
+      rerender({ initialValue: 'dark' });
+
+      expect(result.current[0]).toBe('dark');
+      expect(localStorage.getItem('key')).toBeNull();
+    });
+
+    it('gives each hook for the key its own initial value', () => {
+      const first = renderHook(() => useLocalStorage('key', 'a'));
+      const second = renderHook(() => useLocalStorage('key', 'b'));
+
+      expect(second.result.current[0]).toBe('a');
+
+      act(() => first.result.current[2]());
+
+      expect(first.result.current[0]).toBe('a');
+      expect(second.result.current[0]).toBe('b');
+    });
+
+    it('keeps one reference for an inline object initial value', () => {
+      const { result, rerender } = renderHook(
+        ({ size }) => useLocalStorage('key', { size }),
+        { initialProps: { size: 1 } },
+      );
+
+      act(() => result.current[2]());
+      const value = result.current[0];
+
+      rerender({ size: 1 });
+      expect(result.current[0]).toBe(value);
+
+      rerender({ size: 2 });
+      expect(result.current[0]).toEqual({ size: 2 });
+    });
+
     it('keeps its identity across renders', () => {
       const { result, rerender } = renderHook(() => useLocalStorage('key', 1));
       const removeValue = result.current[2];
