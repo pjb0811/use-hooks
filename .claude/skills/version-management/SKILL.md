@@ -11,7 +11,7 @@ description: "use-hooks specifics for releases: `@jbpark/use-hooks` is public on
 
 - 배포 대상은 저장소 루트의 `@jbpark/use-hooks` 하나다. `private: false`이고 npm에 공개 배포된다.
 - **Version Packages PR 머지 = npm 공개 배포**다. 머지 전에 매번 사용자 확인을 받는다.
-- 상태는 문서가 아니라 직접 확인한다. 결과가 이 문서와 다르면 문서를 고친다.
+- 상태는 문서가 아니라 직접 확인한다. 결과가 이 문서와 다르면 실제 상태를 따르고, 문서가 낡았다는 사실을 근거(확인한 ref, 명령 출력)와 함께 사용자에게 보고한다. 문서는 사용자가 요청할 때만 고친다.
 
   ```bash
   git show origin/main:package.json | node -p "const p=JSON.parse(require('fs').readFileSync(0));({private:p.private,version:p.version,publishConfig:p.publishConfig})"
