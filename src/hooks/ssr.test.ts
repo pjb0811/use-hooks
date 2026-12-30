@@ -31,6 +31,7 @@ const renderOnServer = <T>(useHook: () => T) => {
 /** One call with ordinary arguments for every hook `index.ts` exports. */
 const cases = {
   useAnimationFrameCallback: () => hooks.useAnimationFrameCallback(() => {}),
+  useAnimationFrameLoop: () => hooks.useAnimationFrameLoop(() => {}),
   useAsync: () => hooks.useAsync(async () => 1, []),
   useBeforeUnload: () => hooks.useBeforeUnload(true),
   useBodyScrollLock: () => hooks.useBodyScrollLock(),

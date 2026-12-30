@@ -110,6 +110,7 @@ function MyComponent() {
 | `useThrottledValue`         | 값 업데이트를 일정 간격으로 제한; 별칭: `useThrottle`                                                         |
 | `useThrottledCallback`      | 콜백을 일정 간격으로 제한                                                                                     |
 | `useAnimationFrameCallback` | 마지막 호출의 인자로 애니메이션 프레임마다 한 번만 콜백 실행, `[schedule, cancel]`을 반환                     |
+| `useAnimationFrameLoop`     | `isRunning`인 동안 애니메이션 프레임마다 경과 시간(ms)으로 콜백 실행, `{ restart }` 반환                      |
 | `useTimeout`                | 지연 후 콜백 1회 실행, `{ reset, clear }` 반환 (`null`이면 일시정지)                                          |
 | `useInterval`               | 일정 간격으로 콜백 실행 (`null`이면 일시정지)                                                                 |
 | `useRecursiveTimeout`       | 비동기/동기 콜백을 재귀적으로 스케줄링                                                                        |

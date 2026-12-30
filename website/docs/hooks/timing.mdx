@@ -5,6 +5,7 @@ title: Timing
 
 import DemoTheme from '@site/src/components/demo-theme';
 import AnimationFrameCallbackDemo from '@site/src/demo/use-animation-frame-callback-demo';
+import AnimationFrameLoopDemo from '@site/src/demo/use-animation-frame-loop-demo';
 import DebouncedCallbackDemo from '@site/src/demo/use-debounced-callback-demo';
 import DebouncedValueDemo from '@site/src/demo/use-debounced-value-demo';
 import IntervalDemo from '@site/src/demo/use-interval-demo';
@@ -139,5 +140,29 @@ ones. `cancel()` drops the pending frame, and unmounting cancels it too.
 `schedule` and `cancel` keep their identity across renders, and the callback may
 call `schedule` again to repeat on every frame. The `window` option uses another
 window's `requestAnimationFrame`, for elements that live in an iframe.
+
+## useAnimationFrameLoop {/* #use-animation-frame-loop */}
+
+<AnimationFrameLoopDemo />
+
+```tsx
+const { restart } = useAnimationFrameLoop(
+  elapsed => draw(elapsed * speed),
+  { isRunning: !still }, // optional, defaults to true
+);
+```
+
+The callback runs on every frame while `isRunning` is true, with the
+milliseconds since the loop's first frame, so the first call gets `0`. It is read
+from the latest render, so a new inline function doesn't restart the loop.
+Setting `isRunning` to `false` cancels the pending frame, and unmounting cancels
+it too. Turning it on again starts from `0`: the elapsed time isn't kept while
+the loop is off. `restart()` makes the next frame count from `0`, to play the
+same animation again. It keeps its identity across renders, and doesn't start a
+loop that is off.
+
+Browsers stop animation frames in a hidden tab, but the elapsed time still
+includes the time the tab was hidden. The `window` option uses another window's
+`requestAnimationFrame`, for elements that live in an iframe.
 
 </DemoTheme>
