@@ -58,7 +58,7 @@ describe('useBodyScrollLock', () => {
     document.body.style.paddingRight = '';
   });
 
-  it('keeps the scroll position: pins the body at -scrollY, then scrolls back', () => {
+  it('keeps the scroll position: pins the body at -scrollY, then jumps back without animating', () => {
     setViewport({ scrollY: 120 });
 
     const { unmount } = renderHook(() => useBodyScrollLock());
@@ -68,7 +68,11 @@ describe('useBodyScrollLock', () => {
     unmount();
 
     expect(document.body.style.top).toBe('');
-    expect(scrollTo).toHaveBeenCalledWith(0, 120);
+    expect(scrollTo).toHaveBeenCalledWith({
+      top: 120,
+      left: 0,
+      behavior: 'instant',
+    });
   });
 
   it('adds the scrollbar width to the body padding while locked', () => {

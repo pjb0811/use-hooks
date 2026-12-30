@@ -85,7 +85,7 @@ function MyComponent() {
 | `useWindowScroll`           | 윈도우 스크롤 위치 및 백분율 추적 (iOS visualViewport 대응)                                                   |
 | `useElementScroll`          | ResizeObserver를 사용한 특정 요소의 스크롤 상태 추적                                                          |
 | `useElementPosition`        | 스크롤/리사이즈 시 요소의 바운딩 렉트 모니터링 (요소 참조 지원)                                               |
-| `useResponsiveSize`         | Tailwind 유사 브레이크포인트를 포함한 요소 크기 추적 (debounce)                                               |
+| `useResponsiveSize`         | Tailwind 유사 또는 사용자 지정 브레이크포인트를 포함한 요소 크기 추적 (debounce)                              |
 | `useViewport`               | visualViewport 지원, 인앱 모드 옵션, debounce 포함                                                            |
 | `useScrollToElements`       | 키로 요소를 등록하고 키로 스크롤 (오프셋 조절, 가장 가까운 스크롤 조상을 스크롤)                              |
 | `useBodyScrollLock`         | 스타일 보존을 포함한 바디 스크롤 잠금/해제 (iOS 특별 처리)                                                    |
@@ -119,7 +119,7 @@ function MyComponent() {
 | `useAsync`                  | deps가 바뀔 때 비동기 작업을 실행하고 `{ value, error, status, rerun }`을 유지, 지난 실행은 abort 후 무시     |
 | `useMediaQuery`             | `matchMedia`로 CSS 미디어 쿼리 추적 (SSR 안전, iframe/포털 창을 위한 `target` 옵션)                           |
 | `useIsClient`               | 서버와 hydration에서는 `false`, 그 뒤에는 `true`; 브라우저에서만 아는 내용을 hydration 불일치 없이 렌더       |
-| `useFullscreen`             | 요소를 전체 화면으로 표시, `{ ref, isFullscreen, isSupported, enter, exit, toggle, error }` 반환 (SSR 안전)   |
+| `useFullscreen`             | 요소나 페이지 전체(`target: 'page'`)를 전체 화면으로 표시, `{ ref, isFullscreen, toggle, … }` 반환 (SSR 안전) |
 | `useCopyToClipboard`        | `navigator.clipboard`로 텍스트 복사, `{ copy, copied, error }`를 반환하고 `resetDelay` 뒤에 `copied`를 초기화 |
 | `useLatest`                 | 최신 렌더의 값을 항상 담고 있는 ref를 반환                                                                    |
 | `useStableValue`            | 얕은 비교로 같으면 객체나 배열의 이전 참조를 유지                                                             |
