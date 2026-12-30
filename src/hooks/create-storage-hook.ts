@@ -1,15 +1,33 @@
-import { useCallback, useEffect, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from 'react';
 
 import { useLatest } from './use-latest';
 
-interface CacheEntry<T> {
-  raw: string | null;
-  value: T;
+// Stands for a key that is unset or holds invalid JSON. Each hook replaces it
+// with its own initial value, so initial values never enter the shared cache.
+const UNSET = Symbol('unset');
+
+interface CacheEntry {
+  raw: string;
+  value: unknown;
 }
 
-// Builds a `[value, setValue]` hook for one Web Storage area. `getStorage` is
-// called on use, not at creation, so the module can load where the storage
-// global does not exist (SSR).
+// Two objects with the same JSON count as the same initial value, so an object
+// written inline doesn't become a new value on every render.
+const toComparable = (value: unknown) => {
+  if (typeof value !== 'object' || value === null) {
+    return value;
+  }
+
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return value;
+  }
+};
+
+// Builds a `[value, setValue, removeValue]` hook for one Web Storage area.
+// `getStorage` is called on use, not at creation, so the module can load where
+// the storage global does not exist (SSR).
 //
 // The cache and the subscriber lists live inside the factory, so each storage
 // area has its own. A `localStorage` key and a `sessionStorage` key with the
@@ -19,7 +37,7 @@ interface CacheEntry<T> {
 // the native `storage` event only reaches other documents, so same-tab updates
 // are broadcast by `notify()`.
 export const createStorageHook = (getStorage: () => Storage, name: string) => {
-  const cache = new Map<string, CacheEntry<unknown>>();
+  const cache = new Map<string, CacheEntry>();
   const listeners = new Map<string, Set<() => void>>();
 
   function getListeners(key: string) {
@@ -64,21 +82,26 @@ export const createStorageHook = (getStorage: () => Storage, name: string) => {
   // actually changed.
   function getSnapshot<T>(key: string, initialValue: T): T {
     const raw = readRaw(key);
-    const cached = cache.get(key) as CacheEntry<T> | undefined;
 
-    if (cached && cached.raw === raw) {
-      return cached.value;
+    if (raw === null) {
+      return initialValue;
     }
 
-    let value: T;
-    try {
-      value = raw === null ? initialValue : (JSON.parse(raw) as T);
-    } catch {
-      value = initialValue;
+    let entry = cache.get(key);
+
+    if (entry?.raw !== raw) {
+      let value: unknown;
+      try {
+        value = JSON.parse(raw);
+      } catch {
+        value = UNSET;
+      }
+
+      entry = { raw, value };
+      cache.set(key, entry);
     }
 
-    cache.set(key, { raw, value });
-    return value;
+    return entry.value === UNSET ? initialValue : (entry.value as T);
   }
 
   function subscribe(key: string, callback: () => void) {
@@ -107,7 +130,12 @@ export const createStorageHook = (getStorage: () => Storage, name: string) => {
   }
 
   return <T>(key: string, initialValue: T) => {
-    const initialValueRef = useLatest(initialValue);
+    const stableInitialValue = useMemo(
+      () => initialValue,
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [toComparable(initialValue)],
+    );
+    const initialValueRef = useLatest(stableInitialValue);
 
     // Seed the key with the initial value if it isn't set yet. This runs in an
     // effect, not in the setter below, so it is a one-shot side effect that
@@ -136,13 +164,13 @@ export const createStorageHook = (getStorage: () => Storage, name: string) => {
     );
 
     const getSnapshotForKey = useCallback(
-      () => getSnapshot(key, initialValueRef.current),
-      [key, initialValueRef],
+      () => getSnapshot(key, stableInitialValue),
+      [key, stableInitialValue],
     );
 
     const getServerSnapshot = useCallback(
-      () => initialValueRef.current,
-      [initialValueRef],
+      () => stableInitialValue,
+      [stableInitialValue],
     );
 
     const storedValue = useSyncExternalStore(
@@ -168,6 +196,18 @@ export const createStorageHook = (getStorage: () => Storage, name: string) => {
       [key, initialValueRef],
     );
 
-    return [storedValue, setValue] as const;
+    // The seed effect depends on `key` alone, so it doesn't write the initial
+    // value back after a removal.
+    const removeValue = useCallback(() => {
+      try {
+        getStorage().removeItem(key);
+        cache.delete(key);
+        notify(key);
+      } catch (e) {
+        console.error(`Error removing ${name} key "${key}":`, e);
+      }
+    }, [key]);
+
+    return [storedValue, setValue, removeValue] as const;
   };
 };

@@ -41,6 +41,20 @@ describe('useSessionStorage', () => {
     expect(session.result.current[0]).toBe('session');
   });
 
+  it('removes its own key and leaves localStorage alone', () => {
+    const local = renderHook(() => useLocalStorage('key', 0));
+    const session = renderHook(() => useSessionStorage('key', 0));
+
+    act(() => local.result.current[1](1));
+    act(() => session.result.current[1](2));
+    act(() => session.result.current[2]());
+
+    expect(session.result.current[0]).toBe(0);
+    expect(sessionStorage.getItem('key')).toBeNull();
+    expect(local.result.current[0]).toBe(1);
+    expect(localStorage.getItem('key')).toBe('1');
+  });
+
   it('ignores a storage event from the other storage area', () => {
     const { result } = renderHook(() => useSessionStorage('key', 0));
 

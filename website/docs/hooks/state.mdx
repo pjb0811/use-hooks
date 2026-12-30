@@ -28,8 +28,14 @@ controlled/uncontrolled, or just a boolean.
 <LocalStorageDemo />
 
 ```tsx
-const [count, setCount] = useLocalStorage('demo-count', 0);
+const [count, setCount, removeCount] = useLocalStorage('demo-count', 0);
 ```
+
+`removeCount()` deletes the key, and every hook for it in the tab returns the
+initial value again. Use it to forget a stored value: `setCount(0)` would store
+the current default, so a later change to the default would never show. The key
+stays unset until the setter is called or a hook for it mounts, which writes
+the initial value to an unset key.
 
 Where the browser blocks storage (site data turned off, a sandboxed iframe),
 the hook returns the initial value and logs the error instead of throwing.
@@ -40,7 +46,7 @@ the hook returns the initial value and logs the error instead of throwing.
 <SessionStorageDemo />
 
 ```tsx
-const [count, setCount] = useSessionStorage('demo-count', 0);
+const [count, setCount, removeCount] = useSessionStorage('demo-count', 0);
 ```
 
 ## useHistoryState {/* #use-history-state */}

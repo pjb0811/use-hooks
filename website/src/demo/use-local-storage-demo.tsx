@@ -4,7 +4,10 @@ import { useLocalStorage } from '../../../src/hooks';
 import Section from './section';
 
 const LocalStorageDemo = () => {
-  const [count, setCount] = useLocalStorage('use-hooks-demo-count', 0);
+  const [count, setCount, removeCount] = useLocalStorage(
+    'use-hooks-demo-count',
+    0,
+  );
 
   return (
     <Section description="State synced with localStorage. The value survives reloads and updates across tabs.">
@@ -18,6 +21,7 @@ const LocalStorageDemo = () => {
           +1
         </Button>
         <Button onClick={() => setCount(0)}>Reset</Button>
+        <Button onClick={removeCount}>Remove key</Button>
       </div>
       <p className="demo-hint">The value persists across page reloads.</p>
     </Section>
