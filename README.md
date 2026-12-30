@@ -85,7 +85,7 @@ function MyComponent() {
 | `useWindowScroll`           | Track window scroll position and percentage (iOS visualViewport compatible)                                                           |
 | `useElementScroll`          | Monitor scroll state of specific elements using ResizeObserver                                                                        |
 | `useElementPosition`        | Monitor element bounding rect on scroll/resize (element ref support)                                                                  |
-| `useResponsiveSize`         | Track element size with Tailwind-like breakpoints (debounced)                                                                         |
+| `useResponsiveSize`         | Track element size with Tailwind-like or custom breakpoints (debounced)                                                               |
 | `useViewport`               | visualViewport support with in-app mode option and debounce                                                                           |
 | `useScrollToElements`       | Register elements by key and scroll to them by key (adjustable offset, scrolls the nearest scrollable ancestor)                       |
 | `useBodyScrollLock`         | Lock/unlock body scroll with style preservation (iOS-specific handling)                                                               |
