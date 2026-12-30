@@ -83,6 +83,22 @@ const { size, breakpoint, ref } = useResponsiveSize<HTMLDivElement>();
 <div ref={ref}>Current breakpoint: {breakpoint.current}</div>;
 ```
 
+The default breakpoints are Tailwind's: `xs` (0), `sm` (640), `md` (768), `lg`
+(1024), `xl` (1280) and `2xl` (1536). Pass `breakpoints` to replace them with
+your own names and minimum widths in px:
+
+```tsx
+const { breakpoint, ref } = useResponsiveSize({
+  breakpoints: { compact: 0, wide: 900 },
+});
+
+<div ref={ref}>{breakpoint.wide ? <Table /> : <List />}</div>;
+```
+
+`breakpoint.current` is then typed `'compact' | 'wide'`, with one boolean for
+each name. Leave out the element type here: `ref` accepts any HTML element, and
+TypeScript doesn't infer the names once `<HTMLDivElement>` is given.
+
 ## useViewport {/* #use-viewport */}
 
 <ViewportDemo />
