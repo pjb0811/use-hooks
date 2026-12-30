@@ -1,5 +1,21 @@
 # Changelog
 
+## 4.10.0
+
+### Minor Changes
+
+- d5efea2: Add `useAnimationFrameLoop`, which runs a callback on every animation frame while `isRunning` is true and passes it the milliseconds since the loop started. Turning `isRunning` off cancels the pending frame, and turning it on again starts from 0. `restart()` goes back to 0 while the loop runs, and the `window` option uses an iframe's `requestAnimationFrame`.
+- 9ef91e5: `useAsync` returns `rerun`, which runs the task again with the same `deps`, for a "Retry" or "Refresh" button. It aborts a run that is still pending, keeps the last `value` while the new one is pending, and does nothing while `enabled` is false.
+- 3ed1e8f: `useResponsiveSize` takes a `breakpoints` option, an object of names and minimum widths that replaces the default Tailwind table. `breakpoint.current` and the boolean flags are typed from its names, and an inline object doesn't change the result's identity.
+- a2e957a: `useFullscreen` accepts `target: 'page'`, which shows the whole page full screen instead of the element behind `ref`. The page background and anything portaled to `body`, such as a dialog, stay visible. Without `target`, the hook works as before.
+- 3e0afdd: Add `useOrientationLock`, which locks the screen orientation with `screen.orientation.lock`, for example to keep a full-screen game or video in landscape. It returns `{ isSupported, lock, unlock, error }`: a rejected request is stored in `error` instead of being thrown, and unmounting releases a lock that the hook made.
+- 35bb859: `useLocalStorage` and `useSessionStorage` return a third element, `removeValue`. It deletes the key, and every hook for that key in the tab returns its initial value again. While the key is unset, each hook returns its own current `initialValue`. The key stays unset until the setter is called or a hook for it mounts.
+
+### Patch Changes
+
+- e61c851: `useBodyScrollLock` restores the scroll position without animation on pages that set `scroll-behavior: smooth`. Before, releasing the lock scrolled the page from the top back to where it was.
+- b5f2b5b: Fix `useLongPress` on touch and pen, where `isLongPressed()` was already `false` when the click that ends a long press arrived, so a click handler written to skip that click ran anyway. It now stays `true` until that click has been handled, or for 300 ms after the release if no click comes. Mouse and keyboard behave as before.
+
 ## 4.9.0
 
 ### Minor Changes
