@@ -71,6 +71,7 @@ const cases = {
       childList: true,
     }),
   useOnlineStatus: () => hooks.useOnlineStatus(),
+  useOrientationLock: () => hooks.useOrientationLock(),
   usePendingCommit: () => hooks.usePendingCommit(1),
   usePrevious: () => hooks.usePrevious(1),
   useRecursiveTimeout: () => hooks.useRecursiveTimeout(() => {}, 1000),
@@ -167,6 +168,12 @@ describe('server rendering', () => {
 
     it('useFullscreen is not supported', () => {
       const { isSupported } = renderOnServer(() => hooks.useFullscreen());
+
+      expect(isSupported).toBe(false);
+    });
+
+    it('useOrientationLock is not supported', () => {
+      const { isSupported } = renderOnServer(() => hooks.useOrientationLock());
 
       expect(isSupported).toBe(false);
     });
