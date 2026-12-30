@@ -110,6 +110,7 @@ function MyComponent() {
 | `useThrottledValue`         | Throttle value updates to a fixed interval; alias: `useThrottle`                                                                      |
 | `useThrottledCallback`      | Throttle a callback to a fixed interval                                                                                               |
 | `useAnimationFrameCallback` | Run a callback once per animation frame with the last call's arguments; returns `[schedule, cancel]`                                  |
+| `useAnimationFrameLoop`     | Run a callback on every animation frame while `isRunning`, with the elapsed milliseconds; returns `{ restart }`                       |
 | `useTimeout`                | Run a callback once after a delay; returns `{ reset, clear }` (`null` pauses)                                                         |
 | `useInterval`               | Run a callback on an interval (`null` pauses)                                                                                         |
 | `useRecursiveTimeout`       | Recursively schedule async/sync callbacks                                                                                             |

@@ -5,6 +5,7 @@ export type { DebouncedCallback } from './use-debounced-callback';
 export { useDebounce } from './use-debounced-callback';
 export { useDebouncedValue } from './use-debounced-value';
 export { useAnimationFrameCallback } from './use-animation-frame-callback';
+export { useAnimationFrameLoop } from './use-animation-frame-loop';
 export { useAsync } from './use-async';
 export type { AsyncStatus } from './use-async';
 export { useBeforeUnload } from './use-before-unload';
