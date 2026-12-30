@@ -27,6 +27,7 @@ describe('useAsync', () => {
       status: 'pending',
       value: undefined,
       error: null,
+      rerun: expect.any(Function),
     });
 
     run.resolve('done');
@@ -36,6 +37,7 @@ describe('useAsync', () => {
       status: 'success',
       value: 'done',
       error: null,
+      rerun: expect.any(Function),
     });
   });
 
@@ -185,6 +187,7 @@ describe('useAsync', () => {
       status: 'success',
       value: 'x',
       error: null,
+      rerun: expect.any(Function),
     });
   });
 
@@ -223,5 +226,123 @@ describe('useAsync', () => {
     await settle();
 
     expect(calls).toHaveBeenLastCalledWith('second');
+  });
+
+  describe('rerun', () => {
+    it('runs the task again after a rejection', async () => {
+      const runs = [deferred<string>(), deferred<string>()];
+      const task = vi
+        .fn<() => Promise<string>>()
+        .mockReturnValueOnce(runs[0].promise)
+        .mockReturnValueOnce(runs[1].promise);
+      const { result } = renderHook(() => useAsync(task, []));
+
+      runs[0].reject(new Error('offline'));
+      await settle();
+      expect(result.current.status).toBe('error');
+
+      act(() => result.current.rerun());
+      expect(task).toHaveBeenCalledTimes(2);
+      expect(result.current.status).toBe('pending');
+      expect(result.current.error).toBeNull();
+
+      runs[1].resolve('done');
+      await settle();
+      expect(result.current.status).toBe('success');
+      expect(result.current.value).toBe('done');
+    });
+
+    it('keeps the last value while the new run is pending', async () => {
+      const { result } = renderHook(() => useAsync(async () => 'first', []));
+
+      await settle();
+      act(() => result.current.rerun());
+
+      expect(result.current.status).toBe('pending');
+      expect(result.current.value).toBe('first');
+      await settle();
+    });
+
+    it('aborts a pending run and stores only the new result', async () => {
+      const runs = [deferred<string>(), deferred<string>()];
+      const signals: AbortSignal[] = [];
+      const { result } = renderHook(() =>
+        useAsync(signal => {
+          signals.push(signal);
+
+          return runs[signals.length - 1].promise;
+        }, []),
+      );
+
+      act(() => result.current.rerun());
+      expect(signals.map(signal => signal.aborted)).toEqual([true, false]);
+
+      runs[1].resolve('new');
+      await settle();
+      runs[0].resolve('old');
+      await settle();
+
+      expect(result.current.value).toBe('new');
+    });
+
+    // The abort can't wait for the next render: the first run may settle
+    // before it.
+    it('aborts the pending run as soon as it is called', () => {
+      let signal: AbortSignal | undefined;
+      const { result } = renderHook(() =>
+        useAsync(received => {
+          signal ??= received;
+
+          return new Promise(() => {});
+        }, []),
+      );
+
+      act(() => {
+        result.current.rerun();
+        expect(signal?.aborted).toBe(true);
+      });
+    });
+
+    it('runs the task once for several calls in one event', () => {
+      const task = vi.fn(() => new Promise(() => {}));
+      const { result } = renderHook(() => useAsync(task, []));
+
+      act(() => {
+        result.current.rerun();
+        result.current.rerun();
+      });
+
+      expect(task).toHaveBeenCalledTimes(2);
+    });
+
+    it('does nothing while disabled', () => {
+      const task = vi.fn(async () => 'x');
+      const { result } = renderHook(() =>
+        useAsync(task, [], { enabled: false }),
+      );
+
+      act(() => result.current.rerun());
+
+      expect(task).not.toHaveBeenCalled();
+      expect(result.current.status).toBe('idle');
+    });
+
+    it('keeps its identity, and the result object keeps its own between changes', async () => {
+      const { result, rerender } = renderHook(
+        ({ id }) => useAsync(async () => id, [id]),
+        { initialProps: { id: 1 } },
+      );
+      const { rerun } = result.current;
+
+      await settle();
+      const settled = result.current;
+
+      rerender({ id: 1 });
+      expect(result.current).toBe(settled);
+
+      rerender({ id: 2 });
+      await settle();
+      expect(result.current.rerun).toBe(rerun);
+    });
   });
 });

@@ -115,7 +115,7 @@ function MyComponent() {
 | `useRecursiveTimeout`       | 비동기/동기 콜백을 재귀적으로 스케줄링                                                                        |
 | `useMergedRef`              | 여러 객체/콜백 ref를 하나의 콜백 ref로 병합                                                                   |
 | `useImage`                  | 이미지 사전로드 및 `loading`/`error`(`Error`)/`loaded`/`naturalSize`/`attemptCount`/`retry` 노출              |
-| `useAsync`                  | deps가 바뀔 때 비동기 작업을 실행하고 `{ value, error, status }`를 유지, 지난 실행은 abort 후 무시            |
+| `useAsync`                  | deps가 바뀔 때 비동기 작업을 실행하고 `{ value, error, status, rerun }`을 유지, 지난 실행은 abort 후 무시     |
 | `useMediaQuery`             | `matchMedia`로 CSS 미디어 쿼리 추적 (SSR 안전, iframe/포털 창을 위한 `target` 옵션)                           |
 | `useIsClient`               | 서버와 hydration에서는 `false`, 그 뒤에는 `true`; 브라우저에서만 아는 내용을 hydration 불일치 없이 렌더       |
 | `useFullscreen`             | 요소를 전체 화면으로 표시, `{ ref, isFullscreen, isSupported, enter, exit, toggle, error }` 반환 (SSR 안전)   |
