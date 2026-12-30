@@ -85,7 +85,7 @@ function MyComponent() {
 | `useWindowScroll`           | Track window scroll position and percentage (iOS visualViewport compatible)                                                           |
 | `useElementScroll`          | Monitor scroll state of specific elements using ResizeObserver                                                                        |
 | `useElementPosition`        | Monitor element bounding rect on scroll/resize (element ref support)                                                                  |
-| `useResponsiveSize`         | Track element size with Tailwind-like breakpoints (debounced)                                                                         |
+| `useResponsiveSize`         | Track element size with Tailwind-like or custom breakpoints (debounced)                                                               |
 | `useViewport`               | visualViewport support with in-app mode option and debounce                                                                           |
 | `useScrollToElements`       | Register elements by key and scroll to them by key (adjustable offset, scrolls the nearest scrollable ancestor)                       |
 | `useBodyScrollLock`         | Lock/unlock body scroll with style preservation (iOS-specific handling)                                                               |
@@ -118,7 +118,7 @@ function MyComponent() {
 | `useAsync`                  | Run an async task when deps change and keep `{ value, error, status, rerun }`; stale runs are aborted and ignored                     |
 | `useMediaQuery`             | Track a CSS media query via `matchMedia` (SSR-safe, optional `target` for iframe/portal windows)                                      |
 | `useIsClient`               | `false` on the server and during hydration, `true` after; renders browser-only content without a hydration mismatch                   |
-| `useFullscreen`             | Show an element full screen; returns `{ ref, isFullscreen, isSupported, enter, exit, toggle, error }` (SSR-safe)                      |
+| `useFullscreen`             | Show an element, or the page with `target: 'page'`, full screen; returns `{ ref, isFullscreen, enter, exit, toggle, … }` (SSR-safe)   |
 | `useOrientationLock`        | Lock the screen orientation, usually in full screen; returns `{ isSupported, lock, unlock, error }` (SSR-safe)                        |
 | `useCopyToClipboard`        | Copy text with `navigator.clipboard`; returns `{ copy, copied, error }` and resets `copied` after `resetDelay`                        |
 | `useLatest`                 | Return a ref that always holds the value from the latest render                                                                       |

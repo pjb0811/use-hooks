@@ -1,5 +1,13 @@
 import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  expectTypeOf,
+  it,
+  vi,
+} from 'vitest';
 
 import {
   type FakeResizeObserver,
@@ -56,6 +64,7 @@ describe('useResponsiveSize', () => {
     });
 
     it.each([
+      [0, 'xs'],
       [639, 'xs'],
       [640, 'sm'],
       [767, 'sm'],
@@ -121,6 +130,114 @@ describe('useResponsiveSize', () => {
       unmount();
 
       expect(remove.mock.calls.map(call => call[0])).toContain('resize');
+    });
+  });
+
+  describe('breakpoints', () => {
+    it.each([
+      [899, { current: 'compact', compact: true, wide: false }],
+      [900, { current: 'wide', compact: false, wide: true }],
+    ])('maps a width of %i to the given names', (width, expected) => {
+      setWindow(width);
+
+      const { result } = renderHook(() =>
+        useResponsiveSize({
+          viewport: true,
+          breakpoints: { compact: 0, wide: 900 },
+        }),
+      );
+
+      expect(result.current.breakpoint).toEqual(expected);
+    });
+
+    it('types the result from the option', () => {
+      const { result } = renderHook(() =>
+        useResponsiveSize({ breakpoints: { compact: 0, wide: 900 } }),
+      );
+      const { result: byDefault } = renderHook(() =>
+        useResponsiveSize<HTMLDivElement>(),
+      );
+
+      expectTypeOf(result.current.breakpoint.current).toEqualTypeOf<
+        'compact' | 'wide'
+      >();
+      expectTypeOf(result.current.breakpoint.wide).toEqualTypeOf<boolean>();
+      expectTypeOf(result.current.ref).toExtend<
+        (node: HTMLDivElement | null) => void
+      >();
+      expectTypeOf(byDefault.current.breakpoint.current).toEqualTypeOf<
+        'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+      >();
+    });
+
+    it('accepts the names in any order', () => {
+      setWindow(700);
+
+      const { result } = renderHook(() =>
+        useResponsiveSize({
+          viewport: true,
+          breakpoints: { wide: 900, compact: 0, medium: 600 },
+        }),
+      );
+
+      expect(result.current.breakpoint.current).toBe('medium');
+    });
+
+    it('reports the smallest breakpoint below every minimum', () => {
+      setWindow(300);
+
+      const { result } = renderHook(() =>
+        useResponsiveSize({
+          viewport: true,
+          breakpoints: { wide: 900, medium: 600 },
+        }),
+      );
+
+      expect(result.current.breakpoint).toEqual({
+        current: 'medium',
+        medium: true,
+        wide: false,
+      });
+    });
+
+    it('keeps the result when an equal inline object is passed', () => {
+      setWindow(1000);
+
+      const { result, rerender } = renderHook(() =>
+        useResponsiveSize({
+          viewport: true,
+          breakpoints: { compact: 0, wide: 900 },
+        }),
+      );
+      const { size, breakpoint } = result.current;
+
+      rerender();
+
+      expect(result.current.size).toBe(size);
+      expect(result.current.breakpoint).toBe(breakpoint);
+    });
+
+    it('applies changed widths without a resize', () => {
+      setWindow(1000);
+
+      const { result, rerender } = renderHook(
+        ({ wide }) =>
+          useResponsiveSize({
+            viewport: true,
+            breakpoints: { compact: 0, wide },
+          }),
+        { initialProps: { wide: 900 } },
+      );
+
+      expect(result.current.breakpoint.current).toBe('wide');
+
+      rerender({ wide: 1200 });
+
+      expect(result.current.breakpoint).toEqual({
+        current: 'compact',
+        compact: true,
+        wide: false,
+      });
     });
   });
 

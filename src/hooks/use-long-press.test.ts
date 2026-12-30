@@ -8,6 +8,7 @@ import { useLongPress } from './use-long-press';
 const pointer = (init: Partial<PointerEvent<HTMLElement>> = {}) =>
   ({
     isPrimary: true,
+    pointerType: 'mouse',
     button: 0,
     clientX: 0,
     clientY: 0,
@@ -226,6 +227,95 @@ describe('useLongPress', () => {
     unmount();
 
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  describe.each(['touch', 'pen'] as const)(
+    'after a long press by %s',
+    pointerType => {
+      const longPress = () => {
+        const element = document.createElement('button');
+        const hook = renderHook(() => useLongPress(vi.fn()));
+        const press = () =>
+          act(() =>
+            hook.result.current.handlers.onPointerDown!(
+              pointer({ pointerType, currentTarget: element }),
+            ),
+          );
+
+        press();
+        act(() => vi.advanceTimersByTime(500));
+        act(() => hook.result.current.handlers.onPointerUp!());
+        act(() => hook.result.current.handlers.onPointerLeave!());
+
+        return { ...hook, element, press };
+      };
+
+      it('keeps isLongPressed true for a click in a later task, and only for it', () => {
+        const { result, element } = longPress();
+        const clicks: boolean[] = [];
+
+        element.addEventListener('click', () =>
+          clicks.push(result.current.isLongPressed()),
+        );
+
+        act(() => vi.advanceTimersByTime(50));
+        element.click();
+        act(() => vi.advanceTimersByTime(0));
+        element.click();
+
+        expect(clicks).toEqual([true, false]);
+        expect(vi.getTimerCount()).toBe(0);
+      });
+
+      it('clears isLongPressed after 300 ms when no click comes', () => {
+        const { result } = longPress();
+
+        act(() => vi.advanceTimersByTime(299));
+        expect(result.current.isLongPressed()).toBe(true);
+
+        act(() => vi.advanceTimersByTime(1));
+        expect(result.current.isLongPressed()).toBe(false);
+      });
+
+      it('clears isLongPressed when the next press starts before a click', () => {
+        const { result, press } = longPress();
+
+        press();
+        act(() => result.current.handlers.onPointerUp!());
+
+        expect(result.current.isLongPressed()).toBe(false);
+        expect(vi.getTimerCount()).toBe(0);
+      });
+
+      it('leaves no timer or click listener after unmount', () => {
+        const { element, unmount } = longPress();
+
+        unmount();
+        expect(vi.getTimerCount()).toBe(0);
+
+        // A listener that is still attached would start a timer.
+        element.click();
+        expect(vi.getTimerCount()).toBe(0);
+      });
+    },
+  );
+
+  it('clears isLongPressed in the task after a touch long press is cancelled', () => {
+    const { result } = renderHook(() => useLongPress(vi.fn()));
+
+    act(() =>
+      result.current.handlers.onPointerDown!(
+        pointer({
+          pointerType: 'touch',
+          currentTarget: document.createElement('button'),
+        }),
+      ),
+    );
+    act(() => vi.advanceTimersByTime(500));
+    act(() => result.current.handlers.onPointerCancel!());
+    act(() => vi.advanceTimersByTime(0));
+
+    expect(result.current.isLongPressed()).toBe(false);
   });
 
   it('resets isLongPressed when the next press starts', () => {

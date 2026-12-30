@@ -2,25 +2,20 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
 
 import { useDebouncedCallback } from './use-debounced-callback';
 
-type Breakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+type DefaultBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
-interface BreakpointInfo {
-  current: Breakpoint;
-  xs: boolean;
-  sm: boolean;
-  md: boolean;
-  lg: boolean;
-  xl: boolean;
-  '2xl': boolean;
-}
+type BreakpointInfo<Name extends string> = Record<Name, boolean> & {
+  current: Name;
+};
 
-interface Options {
+interface Options<Name extends string> {
   delay?: number;
   container?: HTMLElement | null;
   /**
@@ -30,6 +25,13 @@ interface Options {
    * box, which can diverge from it if body has margin/transform.
    */
   viewport?: boolean;
+  /**
+   * Breakpoint names and the minimum width in px each one starts at, in any
+   * order. Replaces the default table instead of adding to it. A width below
+   * every minimum reports the smallest breakpoint. Compared by value, so an
+   * inline object is fine. `current` can't be used as a name.
+   */
+  breakpoints?: Record<Name, number> & { current?: never };
 }
 
 const BREAKPOINTS = {
@@ -41,42 +43,10 @@ const BREAKPOINTS = {
   '2xl': 1536, // >= 1536px
 } as const;
 
-const getBreakpointInfo = (width: number): BreakpointInfo => {
-  let current: Breakpoint;
-
-  if (width >= BREAKPOINTS['2xl']) {
-    current = '2xl';
-  } else if (width >= BREAKPOINTS.xl) {
-    current = 'xl';
-  } else if (width >= BREAKPOINTS.lg) {
-    current = 'lg';
-  } else if (width >= BREAKPOINTS.md) {
-    current = 'md';
-  } else if (width >= BREAKPOINTS.sm) {
-    current = 'sm';
-  } else {
-    current = 'xs';
-  }
-
-  return {
-    current,
-    xs: width < BREAKPOINTS.sm,
-    sm: width >= BREAKPOINTS.sm && width < BREAKPOINTS.md,
-    md: width >= BREAKPOINTS.md && width < BREAKPOINTS.lg,
-    lg: width >= BREAKPOINTS.lg && width < BREAKPOINTS.xl,
-    xl: width >= BREAKPOINTS.xl && width < BREAKPOINTS['2xl'],
-    '2xl': width >= BREAKPOINTS['2xl'],
-  };
-};
-
-const breakpointEqual = (a: BreakpointInfo, b: BreakpointInfo) =>
-  a.current === b.current &&
-  a.xs === b.xs &&
-  a.sm === b.sm &&
-  a.md === b.md &&
-  a.lg === b.lg &&
-  a.xl === b.xl &&
-  a['2xl'] === b['2xl'];
+const sortByWidth = <Name extends string>(breakpoints: Record<Name, number>) =>
+  (Object.keys(breakpoints) as Name[]).sort(
+    (a, b) => breakpoints[a] - breakpoints[b],
+  );
 
 const measureTarget = (target: HTMLElement) => ({
   width: target.offsetWidth,
@@ -92,33 +62,57 @@ const measureViewport = () => ({
  * Tracks an element's size and the breakpoint for its width.
  * `breakpoint.current` is `'xs'` below 640 px, then `'sm'` (640), `'md'`
  * (768), `'lg'` (1024), `'xl'` (1280) or `'2xl'` (1536), and there is one
- * boolean per breakpoint, true only for the current one.
+ * boolean per breakpoint, true only for the current one. Pass `breakpoints`
+ * to use your own names and widths; both are typed from it.
  *
  * Attach `ref` to the element, or pass `container`; with neither,
  * `document.body` is measured. `viewport: true` measures the window instead.
  * The first size is measured before paint; later changes are debounced by
  * `delay` ms (100 by default).
+ *
+ * With custom `breakpoints`, leave out the type arguments: `ref` then accepts
+ * any HTML element. TypeScript doesn't infer the names once the element type
+ * is given.
  */
-export const useResponsiveSize = <T extends HTMLElement>(options?: Options) => {
-  const { delay = 100, container, viewport = false } = options || {};
+export const useResponsiveSize = <
+  T extends HTMLElement,
+  Name extends string = DefaultBreakpoint,
+>(
+  options?: Options<Name>,
+) => {
+  const {
+    delay = 100,
+    container,
+    viewport = false,
+    breakpoints = BREAKPOINTS as Record<string, number> as Record<Name, number>,
+  } = options || {};
 
   const [element, setElement] = useState<T | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [breakpoint, setBreakpoint] = useState<BreakpointInfo>(() =>
-    getBreakpointInfo(0),
-  );
 
   const observerRef = useRef<ResizeObserver | null>(null);
   const latestRef = useRef({ width: 0, height: 0 });
   const committedRef = useRef({ width: 0, height: 0 });
 
+  const names = sortByWidth(breakpoints);
+  const current =
+    names.filter(name => size.width >= breakpoints[name]).at(-1) ?? names[0];
+  const namesKey = JSON.stringify(names);
+
+  // Depends on the names and the current one only, so the object keeps its
+  // identity while neither changes.
+  const breakpoint = useMemo(() => {
+    const flags = Object.fromEntries(
+      (JSON.parse(namesKey) as Name[]).map(name => [name, name === current]),
+    );
+
+    return { ...flags, current } as BreakpointInfo<Name>;
+  }, [namesKey, current]);
+
   const ref = useCallback((node: T | null) => {
     setElement(node);
   }, []);
 
-  // `size` and `breakpoint` are always committed together here, so
-  // consumers never observe one reflecting a newer measurement than the
-  // other.
   const commit = useCallback(() => {
     const next = latestRef.current;
 
@@ -131,11 +125,6 @@ export const useResponsiveSize = <T extends HTMLElement>(options?: Options) => {
 
     committedRef.current = next;
     setSize(next);
-
-    const nextBreakpoint = getBreakpointInfo(next.width);
-    setBreakpoint(prev =>
-      breakpointEqual(prev, nextBreakpoint) ? prev : nextBreakpoint,
-    );
   }, []);
 
   // Manual invocation only (`autoInvoke: false`) — reuses

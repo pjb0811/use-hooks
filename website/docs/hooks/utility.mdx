@@ -135,7 +135,16 @@ API is used. Call `enter` or `toggle` from a user gesture such as a click;
 browsers reject a request without one. `enter` and `exit` never throw: a
 rejected request is stored in `error` until the next one. `exit` and `toggle`
 act only on this element. `ref`, `enter`, `exit` and `toggle` keep their
-identity across renders.
+identity across renders while `target` stays the same.
+
+To show the whole page, pass `target: 'page'`:
+
+```tsx
+const { isFullscreen, isSupported, toggle } = useFullscreen({ target: 'page' });
+```
+
+It uses `document.documentElement`, so the page background and anything portaled
+to `body`, such as a dialog, stay visible. Attaching `ref` then has no effect.
 
 ## useOrientationLock {/* #use-orientation-lock */}
 

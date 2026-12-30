@@ -121,7 +121,9 @@ const unlockScroll = (token: symbol) => {
     document.body.style.removeProperty('-webkit-overflow-scrolling');
   }
 
-  window.scrollTo(0, originalScrollY);
+  // Jumps straight back. `'instant'` overrides a page's own
+  // `scroll-behavior: smooth`, which would animate from the top (#333).
+  window.scrollTo({ top: originalScrollY, left: 0, behavior: 'instant' });
   originalStyles = null;
 };
 

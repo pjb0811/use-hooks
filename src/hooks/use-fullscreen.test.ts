@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToString } from 'react-dom/server';
+
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -179,5 +182,76 @@ describe('useFullscreen', () => {
     expect(result.current.enter).toBe(first.enter);
     expect(result.current.exit).toBe(first.exit);
     expect(result.current.toggle).toBe(first.toggle);
+  });
+
+  describe("with target: 'page'", () => {
+    const setupPage = () =>
+      renderHook(() => useFullscreen<HTMLDivElement>({ target: 'page' }));
+
+    it('enters and exits full screen on the document element', async () => {
+      const { result } = setupPage();
+
+      await act(() => result.current.enter());
+
+      expect(requestFullscreen).toHaveBeenCalledTimes(1);
+      expect(requestFullscreen.mock.contexts[0]).toBe(document.documentElement);
+      expect(result.current.isFullscreen).toBe(true);
+
+      await act(() => result.current.toggle());
+
+      expect(exitFullscreen).toHaveBeenCalledTimes(1);
+      expect(result.current.isFullscreen).toBe(false);
+    });
+
+    it('follows fullscreenchange for the document element only', () => {
+      const { result } = setupPage();
+
+      act(() => setFullscreenElement(document.documentElement));
+      expect(result.current.isFullscreen).toBe(true);
+
+      act(() => setFullscreenElement(document.createElement('section')));
+      expect(result.current.isFullscreen).toBe(false);
+    });
+
+    it('ignores an attached ref', async () => {
+      const { result } = setupPage();
+      const element = document.createElement('div');
+
+      act(() => result.current.ref(element));
+      await act(() => result.current.enter());
+
+      expect(requestFullscreen.mock.contexts[0]).toBe(document.documentElement);
+      expect(result.current.isFullscreen).toBe(true);
+
+      act(() => setFullscreenElement(element));
+      expect(result.current.isFullscreen).toBe(false);
+    });
+
+    it('keeps enter, exit and toggle stable across renders', async () => {
+      const { result } = setupPage();
+      const first = result.current;
+
+      await act(() => result.current.enter());
+
+      expect(result.current.enter).toBe(first.enter);
+      expect(result.current.exit).toBe(first.exit);
+      expect(result.current.toggle).toBe(first.toggle);
+    });
+
+    it('renders on the server without a document', () => {
+      const Probe = () => {
+        const { isFullscreen, isSupported } = useFullscreen({ target: 'page' });
+
+        return `${isFullscreen} ${isSupported}`;
+      };
+
+      vi.stubGlobal('document', undefined);
+
+      try {
+        expect(renderToString(createElement(Probe))).toBe('false false');
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
   });
 });
