@@ -119,6 +119,7 @@ function MyComponent() {
 | `useMediaQuery`             | Track a CSS media query via `matchMedia` (SSR-safe, optional `target` for iframe/portal windows)                                      |
 | `useIsClient`               | `false` on the server and during hydration, `true` after; renders browser-only content without a hydration mismatch                   |
 | `useFullscreen`             | Show an element full screen; returns `{ ref, isFullscreen, isSupported, enter, exit, toggle, error }` (SSR-safe)                      |
+| `useOrientationLock`        | Lock the screen orientation, usually in full screen; returns `{ isSupported, lock, unlock, error }` (SSR-safe)                        |
 | `useCopyToClipboard`        | Copy text with `navigator.clipboard`; returns `{ copy, copied, error }` and resets `copied` after `resetDelay`                        |
 | `useLatest`                 | Return a ref that always holds the value from the latest render                                                                       |
 | `useStableValue`            | Keep an object or array's previous reference while it is shallowly equal                                                              |

@@ -12,6 +12,7 @@ import IsClientDemo from '@site/src/demo/use-is-client-demo';
 import LatestDemo from '@site/src/demo/use-latest-demo';
 import MediaQueryDemo from '@site/src/demo/use-media-query-demo';
 import MergedRefDemo from '@site/src/demo/use-merged-ref-demo';
+import OrientationLockDemo from '@site/src/demo/use-orientation-lock-demo';
 import StableValueDemo from '@site/src/demo/use-stable-value-demo';
 
 # Utility
@@ -135,6 +136,33 @@ browsers reject a request without one. `enter` and `exit` never throw: a
 rejected request is stored in `error` until the next one. `exit` and `toggle`
 act only on this element. `ref`, `enter`, `exit` and `toggle` keep their
 identity across renders.
+
+## useOrientationLock {/* #use-orientation-lock */}
+
+<OrientationLockDemo />
+
+```tsx
+const { ref, enter } = useFullscreen<HTMLDivElement>();
+const { isSupported, lock, unlock, error } = useOrientationLock();
+
+const handleClick = async () => {
+  await enter();
+  await lock('landscape');
+};
+```
+
+Mobile browsers usually allow a lock only in full screen, so wait for `enter`
+before calling `lock`. Leaving full screen releases the lock. `isSupported` is
+`true` when `screen.orientation.lock` is a function. That doesn't promise a
+lock will succeed: desktop browsers can have the method and still reject every
+request. According to MDN's compatibility data, Safari doesn't have it at all,
+on iPhone, iPad or Mac.
+
+`lock` and `unlock` never throw: a failed request is stored in `error` until
+the next one, and both do nothing where `isSupported` is `false`. The page has
+a single lock, so `unlock` releases it whichever component made it, while
+unmounting releases only a lock that this hook made. `lock` and `unlock` keep
+their identity across renders.
 
 ## useCopyToClipboard {/* #use-copy-to-clipboard */}
 

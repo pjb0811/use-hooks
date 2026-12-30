@@ -119,6 +119,7 @@ function MyComponent() {
 | `useMediaQuery`             | `matchMedia`로 CSS 미디어 쿼리 추적 (SSR 안전, iframe/포털 창을 위한 `target` 옵션)                           |
 | `useIsClient`               | 서버와 hydration에서는 `false`, 그 뒤에는 `true`; 브라우저에서만 아는 내용을 hydration 불일치 없이 렌더       |
 | `useFullscreen`             | 요소를 전체 화면으로 표시, `{ ref, isFullscreen, isSupported, enter, exit, toggle, error }` 반환 (SSR 안전)   |
+| `useOrientationLock`        | 화면 방향을 고정(주로 전체 화면에서), `{ isSupported, lock, unlock, error }` 반환 (SSR 안전)                  |
 | `useCopyToClipboard`        | `navigator.clipboard`로 텍스트 복사, `{ copy, copied, error }`를 반환하고 `resetDelay` 뒤에 `copied`를 초기화 |
 | `useLatest`                 | 최신 렌더의 값을 항상 담고 있는 ref를 반환                                                                    |
 | `useStableValue`            | 얕은 비교로 같으면 객체나 배열의 이전 참조를 유지                                                             |

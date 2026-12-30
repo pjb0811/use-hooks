@@ -39,6 +39,8 @@ export { useMediaQuery } from './use-media-query';
 export { useMergedRef } from './use-merged-ref';
 export { useMultiSelect } from './use-multi-select';
 export { useMutationObserver } from './use-mutation-observer';
+export { useOrientationLock } from './use-orientation-lock';
+export type { OrientationLock } from './use-orientation-lock';
 export { usePendingCommit } from './use-pending-commit';
 export type { PendingCommit } from './use-pending-commit';
 export { usePrevious } from './use-previous';
