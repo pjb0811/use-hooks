@@ -12,15 +12,19 @@
 export const API_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 
 // Tried in order. First success wins; 404/410 advances to the next candidate.
+// Listed as free endpoints on https://build.nvidia.com/models (checked 2026-12-31).
 // Override the whole list by setting NVIDIA_MODEL (single model, no fallback).
 export const MODEL_CANDIDATES = process.env.NVIDIA_MODEL
   ? [process.env.NVIDIA_MODEL]
   : [
-      'openai/gpt-oss-20b',               // verified working 2026-09-03
-      'nvidia/nemotron-nano-3-30b-a3b',   // NVIDIA-own, likely longest-lived
-      'mistralai/mistral-7b-instruct-v0.3', // small, historically long-lived
+      'nvidia/nemotron-3.5-lightning-30b-a3b', // small and fast
+      'z-ai/glm-5.3-flash', // different publisher, so it retires on its own schedule
+      'nvidia/nemotron-3-ultra-550b-a55b', // large, slower last resort
     ];
 
+// Reasoning tokens count toward this limit, and some models default to 1024,
+// which can cut the answer short.
+const MAX_TOKENS = 8192;
 const MAX_ATTEMPTS = 4;
 const RETRY_BASE_DELAY_MS = 2000;
 const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
@@ -33,7 +37,7 @@ function sleep(ms) {
 /**
  * Strip a leading <think>…</think> block that some reasoning-tuned models
  * emit into message.content (as opposed to the separate reasoning_content
- * field used by gpt-oss-20b). The block may span multiple lines.
+ * field used by the Nemotron models). The block may span multiple lines.
  */
 export function stripThinkBlock(text) {
   return text.replace(/^\s*<think>[\s\S]*?<\/think>\s*/i, '').trim();
@@ -52,7 +56,7 @@ async function fetchModel(model, apiKey, body) {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ ...body, model }),
+      body: JSON.stringify({ max_tokens: MAX_TOKENS, ...body, model }),
     });
 
     if (response.ok) return response;
@@ -73,7 +77,8 @@ async function fetchModel(model, apiKey, body) {
  * Send a chat-completion request, falling through MODEL_CANDIDATES on 404/410.
  *
  * @param {string}   apiKey  NVIDIA_API_KEY value
- * @param {object}   body    Request body fields (except `model`; that's injected here)
+ * @param {object}   body    Request body fields (except `model`; that's injected here).
+ *                           `temperature` must be above 0: the Nemotron models reject 0.
  * @returns {Promise<string>} Polished content string (think-block stripped)
  * @throws  {Error}          When all candidates are exhausted or the last one fails
  */
