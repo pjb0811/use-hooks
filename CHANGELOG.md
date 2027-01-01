@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.10.1
+
+### Patch Changes
+
+- 9717082: `useRecursiveTimeout` keeps going when its callback throws synchronously. The error is logged and the next call is scheduled, as for a rejected promise. With `stopOnError: true`, the error is logged and the loop stops.
+- 4f98a38: Fix `useLocalStorage` and `useSessionStorage` keeping the old value after another document, such as another tab, calls `clear()` on the storage. They now return the initial value.
+- 87288d4: Fix `useImage` keeping state from the previous image when `src` changes. A new `src` now starts at `attemptCount` 0 and gets all of its retries, `loaded` is `false` while a new `src` or a `retry()` is loading, and an empty `src` clears the previous `error`.
+
 ## 4.10.0
 
 ### Minor Changes
