@@ -88,7 +88,7 @@ async function main() {
   let result;
   try {
     const content = await nvidiaChat(apiKey, {
-      temperature: 0,
+      temperature: 0.1,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: `\`\`\`diff\n${truncatedDiff}\n\`\`\`` },
