@@ -70,4 +70,20 @@ describe('useSessionStorage', () => {
 
     expect(result.current[0]).toBe(0);
   });
+
+  it('ignores a clear of the other storage area', () => {
+    const { result } = renderHook(() => useSessionStorage('key', 0));
+
+    act(() => result.current[1](5));
+
+    // Changed without an event, so a hook that reacts would show 7.
+    sessionStorage.setItem('key', '7');
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', { key: null, storageArea: localStorage }),
+      );
+    });
+
+    expect(result.current[0]).toBe(5);
+  });
 });
