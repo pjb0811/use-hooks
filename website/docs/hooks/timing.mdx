@@ -119,6 +119,9 @@ useRecursiveTimeout(
 );
 ```
 
+When the callback throws or its promise rejects, the error is logged and the
+loop goes on. Pass `stopOnError: true` to stop it instead.
+
 ## useAnimationFrameCallback {/* #use-animation-frame-callback */}
 
 <AnimationFrameCallbackDemo />
