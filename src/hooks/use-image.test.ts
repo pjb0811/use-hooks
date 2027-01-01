@@ -166,4 +166,81 @@ describe('useImage', () => {
     expect(result.current.loaded).toBe(false);
     expect(result.current.naturalSize).toBeNull();
   });
+
+  it('reports loaded as false while a new src is loading', () => {
+    const { result, rerender } = renderHook(({ src }) => useImage(src), {
+      initialProps: { src: '/a.png' },
+    });
+
+    act(() => last().load(300, 200));
+    rerender({ src: '/b.png' });
+
+    expect(result.current).toMatchObject({ loading: true, loaded: false });
+
+    act(() => last().load(10, 20));
+
+    expect(result.current).toMatchObject({
+      loading: false,
+      loaded: true,
+      naturalSize: { width: 10, height: 20 },
+    });
+  });
+
+  it('reports loaded as false while retry() reloads a loaded image', () => {
+    const { result } = renderHook(() => useImage('/a.png'));
+
+    act(() => last().load(300, 200));
+    act(() => result.current.retry());
+
+    expect(result.current).toMatchObject({ loading: true, loaded: false });
+  });
+
+  it('gives a new src all of its retries', () => {
+    const { result, rerender } = renderHook(
+      ({ src }) => useImage(src, { retryCount: 1, retryDelay: 500 }),
+      { initialProps: { src: '/a.png' } },
+    );
+
+    act(() => last().fail());
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    act(() => last().fail());
+    expect(result.current.attemptCount).toBe(1);
+
+    rerender({ src: '/b.png' });
+    expect(result.current.attemptCount).toBe(0);
+    expect(FakeImage.instances).toHaveLength(3);
+
+    act(() => last().fail());
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+
+    expect(FakeImage.instances).toHaveLength(4);
+    expect(last().src).toBe('/b.png');
+    expect(result.current.attemptCount).toBe(1);
+  });
+
+  it('clears the previous error and attempts when src becomes empty', () => {
+    const { result, rerender } = renderHook(
+      ({ src }) => useImage(src, { retryCount: 1, retryDelay: 500 }),
+      { initialProps: { src: '/a.png' } },
+    );
+
+    act(() => last().fail());
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    act(() => last().fail());
+    rerender({ src: '' });
+
+    expect(result.current).toMatchObject({
+      loading: false,
+      loaded: false,
+      error: null,
+      naturalSize: null,
+      attemptCount: 0,
+    });
+  });
 });
