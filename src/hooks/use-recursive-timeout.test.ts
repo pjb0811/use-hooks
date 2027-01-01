@@ -92,6 +92,40 @@ describe('useRecursiveTimeout', () => {
     error.mockRestore();
   });
 
+  it('logs a synchronous throw and keeps going by default', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const callback = vi.fn(() => {
+      throw new Error('fail');
+    });
+
+    renderHook(() => useRecursiveTimeout(callback, 100));
+
+    await advance(100);
+    expect(error).toHaveBeenCalledTimes(1);
+
+    await advance(100);
+    expect(callback).toHaveBeenCalledTimes(2);
+
+    error.mockRestore();
+  });
+
+  it('stops after a synchronous throw with stopOnError', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const callback = vi.fn(() => {
+      throw new Error('fail');
+    });
+
+    renderHook(() => useRecursiveTimeout(callback, 100, { stopOnError: true }));
+
+    await advance(100);
+    await advance(1000);
+
+    expect(callback).toHaveBeenCalledTimes(1);
+    expect(error).toHaveBeenCalledTimes(1);
+
+    error.mockRestore();
+  });
+
   it('calls the callback from the latest render', async () => {
     const first = vi.fn();
     const second = vi.fn();
