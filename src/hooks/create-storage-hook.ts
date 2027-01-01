@@ -111,7 +111,10 @@ export const createStorageHook = (getStorage: () => Storage, name: string) => {
     // Without a readable storage area there is no `storage` event to follow.
     const storage = getStorageOrNull();
     const onStorage = (event: StorageEvent) => {
-      if (event.key === key && event.storageArea === storage) {
+      // `clear()` in another document sends one event with a `null` key.
+      const isAffected = event.key === key || event.key === null;
+
+      if (isAffected && event.storageArea === storage) {
         callback();
       }
     };

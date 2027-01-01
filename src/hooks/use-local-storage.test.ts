@@ -64,6 +64,22 @@ describe('useLocalStorage', () => {
     expect(result.current[0]).toBe(9);
   });
 
+  // `localStorage.clear()` sends one `storage` event with a `null` key (#386).
+  it('returns the initial value when another document clears the storage', () => {
+    const { result } = renderHook(() => useLocalStorage('key', 0));
+
+    act(() => result.current[1](5));
+    act(() => {
+      localStorage.clear();
+      window.dispatchEvent(
+        new StorageEvent('storage', { key: null, storageArea: localStorage }),
+      );
+    });
+
+    expect(result.current[0]).toBe(0);
+    expect(localStorage.getItem('key')).toBeNull();
+  });
+
   it('logs and keeps the value when writing to storage fails', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     const setItem = vi
